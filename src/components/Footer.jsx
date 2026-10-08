@@ -1,0 +1,56 @@
+import { Link } from 'react-router-dom'
+import { Arrow, InstagramIcon, MailIcon, Reveal, ShaderCanvas } from './ui.jsx'
+import { EMAIL, INSTAGRAM, useLang } from '../i18n.jsx'
+
+export function Cta() {
+  const { t } = useLang()
+  return (
+    <section className="cta" id="contact">
+      <ShaderCanvas id="cta-canvas" speed={1.3} />
+      <div className="grain" />
+      <div className="cta-in">
+        <Reveal as="h2">{t.cta.h1}<br />{t.cta.h2}</Reveal>
+        <Reveal as="p" delay=".1s">{t.cta.text}</Reveal>
+        <Reveal className="cta-actions" delay=".2s">
+          <Link to="/contact" className="btn btn-light">{t.nav.cta} <Arrow /></Link>
+          <a href={`mailto:${EMAIL}`} className="btn btn-ghost">{EMAIL}</a>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+export function Footer() {
+  const { t } = useLang()
+  const f = t.footer
+  return (
+    <footer>
+      <div className="wrap">
+        <div className="foot">
+          <div>
+            <div className="logo">hyptech</div>
+            <p>{f.desc}</p>
+          </div>
+          <div>
+            <h4>{f.explore}</h4>
+            <Link to="/services">{t.nav.services}</Link>
+            <Link to="/work">{t.nav.work}</Link>
+            <Link to="/about">{t.nav.about}</Link>
+            <Link to="/contact">{t.nav.contact}</Link>
+          </div>
+          <div>
+            <h4>{f.hi}</h4>
+            <a href={`mailto:${EMAIL}`} className="ig-link"><MailIcon />{EMAIL}</a>
+            <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="ig-link">
+              <InstagramIcon />{INSTAGRAM.handle}
+            </a>
+          </div>
+        </div>
+        <div className="legal">
+          <span>© {new Date().getFullYear()} HypTech Studio. {f.rights}</span>
+          <span>{f.tagline}</span>
+        </div>
+      </div>
+    </footer>
+  )
+}
