@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Arrow, InstagramIcon, MailIcon, Reveal, ShaderCanvas } from './ui.jsx'
-import { EMAIL, INSTAGRAM, useLang } from '../i18n.jsx'
+import { Arrow, InstagramIcon, MailIcon, Reveal, ShaderCanvas, WhatsAppIcon } from './ui.jsx'
+import { EMAIL, INSTAGRAM, PHONE, useLang } from '../i18n.jsx'
 
 export function Cta() {
   const { t } = useLang()
@@ -40,6 +40,9 @@ export function Footer() {
           </div>
           <div>
             <h4>{f.hi}</h4>
+            <a href={`https://wa.me/${PHONE.wa}?text=${encodeURIComponent(t.contact.waText)}`} target="_blank" rel="noopener noreferrer" className="ig-link">
+              <WhatsAppIcon />{PHONE.display}
+            </a>
             <a href={`mailto:${EMAIL}`} className="ig-link"><MailIcon />{EMAIL}</a>
             <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="ig-link">
               <InstagramIcon />{INSTAGRAM.handle}

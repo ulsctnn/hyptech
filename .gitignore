@@ -1,2 +1,10 @@
 node_modules
 dist
+.env*
+!.env.example
+*.local
+*.log
+.DS_Store
+
+# audit specs and reports, kept local
+audit/

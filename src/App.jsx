@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import Services from './pages/Services.jsx'
 import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
+import { WhatsAppFloat } from './components/ui.jsx'
 import Contact from './pages/Contact.jsx'
 
 function ScrollToTop() {
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
+      <WhatsAppFloat />
     </>
   )
 }

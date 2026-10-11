@@ -247,7 +247,7 @@ footer{padding:70px 0 50px}
 
 /* CONTACT */
 .contact-wrap{padding-top:70px}
-.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start}
+.contact-grid{display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:60px;align-items:start}
 .form{display:grid;gap:20px}
 .form label{display:grid;gap:8px}
 .form label span{font-family:var(--display);font-size:14px;letter-spacing:.06em;color:var(--ink-dim)}
@@ -335,3 +335,11 @@ footer{padding:70px 0 50px}
   .track{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* WHATSAPP */
+.wa-big{margin-bottom:36px;font-size:17px;padding:16px 32px}
+.wa-big .ig-ico{width:22px;height:22px}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--sunset);box-shadow:0 4px 12px rgba(255,80,60,.5);transition:transform .25s,box-shadow .25s}
+.wa-float:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 6px 14px rgba(255,80,60,.65)}
+.wa-float .ig-ico{width:30px;height:30px}
+@media(max-width:600px){.wa-float{right:16px;bottom:16px;width:54px;height:54px}}

@@ -65,15 +65,17 @@ export function startShader(canvas, speed = 1) {
   })
   io.observe(host)
   host.addEventListener('pointermove', onMove)
-  window.addEventListener('resize', resize)
+  // ResizeObserver, not just window resize: layout shifts (fonts, mobile toolbar) change the canvas box without a window resize
+  const ro = new ResizeObserver(resize)
+  ro.observe(canvas)
   resize()
   raf = requestAnimationFrame(frame)
 
   return () => {
     cancelAnimationFrame(raf)
     io.disconnect()
+    ro.disconnect()
     host.removeEventListener('pointermove', onMove)
-    window.removeEventListener('resize', resize)
     gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
 }

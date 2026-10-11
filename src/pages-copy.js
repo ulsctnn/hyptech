@@ -64,15 +64,9 @@ const en = {
     eyebrow: 'Contact',
     title: "Let's talk about", titleGrad: 'your idea.',
     intro: 'Tell us what you are trying to build or fix. A few lines are enough, we will take it from there.',
-    form: {
-      name: 'Your name', email: 'Email', type: 'What do you need?', message: 'Tell us about your idea',
-      types: ['Website', 'Mobile app', 'Software / dashboard', 'AI / automation', 'Not sure yet'],
-      send: 'Send message',
-      hint: 'This opens your email app with the message ready to send.',
-    },
+    wa: 'Message us on WhatsApp', waText: 'Hi HypTech Studio, I would like to talk about a project.', waAria: 'Chat on WhatsApp',
     side: {
-      emailLabel: 'Email', ideasTitle: 'Not sure how to start? Try one of these',
-      ideas: ['I need a better way to manage this.', 'I want customers to do this from their phones.', 'This process takes too much time. Can it be automated?'],
+      emailLabel: 'Email', phoneLabel: 'Phone',
     },
   },
 }
@@ -141,15 +135,9 @@ const tr = {
     eyebrow: 'İletişim',
     title: 'Fikrinizi', titleGrad: 'konuşalım.',
     intro: 'Ne geliştirmek ya da çözmek istediğinizi anlatın. Birkaç satır yeter, gerisini biz hallederiz.',
-    form: {
-      name: 'Adınız', email: 'E-posta', type: 'Neye ihtiyacınız var?', message: 'Fikrinizi anlatın',
-      types: ['Web sitesi', 'Mobil uygulama', 'Yazılım / dashboard', 'AI / otomasyon', 'Henüz emin değilim'],
-      send: 'Mesajı gönder',
-      hint: 'Bu buton, mesajı hazır halde e-posta uygulamanızda açar.',
-    },
+    wa: 'WhatsApp’tan yazın', waText: 'Merhaba HypTech Studio, bir proje hakkında konuşmak istiyorum.', waAria: 'WhatsApp’tan yazın',
     side: {
-      emailLabel: 'E-posta', ideasTitle: 'Nasıl başlayacağınızı bilmiyor musunuz? Birini deneyin',
-      ideas: ['Bunu yönetmenin daha iyi bir yolu lazım.', 'Müşterilerim bunu telefonlarından yapabilsin.', 'Bu süreç çok zaman alıyor. Otomatikleştirilebilir mi?'],
+      emailLabel: 'E-posta', phoneLabel: 'Telefon',
     },
   },
 }

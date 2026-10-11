@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import pages from './pages-copy.js'
 
 export const EMAIL = 'hello@hyptech.studio'
+export const PHONE = { display: '+90 546 267 26 05', tel: '+905462672605', wa: '905462672605' }
 export const INSTAGRAM = { handle: '@hyptechstudio', url: 'https://www.instagram.com/hyptechstudio/' }
 
 const en = {
@@ -140,7 +141,7 @@ const STORAGE_KEY = 'hyptech-lang'
 const detect = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved in copy) return saved
+    if (Object.hasOwn(copy, saved)) return saved
   } catch {}
   return (navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en'
 }
