@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { startShader } from '../shader.js'
-import { PHONE, useLang } from '../i18n.jsx'
+import { useLang, useWaHref } from '../i18n.jsx'
 
 // One shared observer: adds .in once an element enters the viewport.
 let observer
@@ -142,8 +142,9 @@ export function PhoneIcon() {
 
 export function WhatsAppFloat() {
   const { t } = useLang()
+  const href = useWaHref()
   return (
-    <a className="wa-float" href={`https://wa.me/${PHONE.wa}?text=${encodeURIComponent(t.contact.waText)}`}
+    <a className="wa-float" href={href}
       target="_blank" rel="noopener noreferrer" aria-label={t.contact.waAria}>
       <WhatsAppIcon />
     </a>

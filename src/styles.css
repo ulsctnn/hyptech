@@ -377,3 +377,11 @@ main:focus{outline:none}
 .legal{padding-right:72px}
 .contact-side .loc{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;min-height:44px}
 .contact-side .loc .ig-ico{width:26px;height:26px}
+
+/* privacy page */
+.prose{max-width:760px}
+.prose h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 14px}
+.prose p,.prose li{color:rgba(255,247,243,.82);line-height:1.7;margin-bottom:12px}
+.prose ul{padding-left:22px;margin-bottom:12px}
+.prose-date{margin-top:44px;font-size:14px;color:var(--ink-dim)}
+.legal a{text-decoration:underline;text-underline-offset:3px;margin-left:10px}

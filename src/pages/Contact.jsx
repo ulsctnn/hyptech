@@ -1,10 +1,11 @@
 import { PageHero } from '../components/Header.jsx'
 import { InstagramIcon, MailIcon, PhoneIcon, PinIcon, Reveal, WhatsAppIcon } from '../components/ui.jsx'
-import { EMAIL, INSTAGRAM, PHONE, useLang } from '../i18n.jsx'
+import { EMAIL, INSTAGRAM, PHONE, useLang, useWaHref } from '../i18n.jsx'
 
 export default function Contact() {
   const { t } = useLang()
   const c = t.contact
+  const waHref = useWaHref()
 
   return (
     <main id="main" tabIndex={-1}>
@@ -12,7 +13,7 @@ export default function Contact() {
       <section className="sec contact-wrap">
         <div className="wrap contact-grid">
           <Reveal className="contact-side">
-            <a className="btn btn-sunset wa-big" href={`https://wa.me/${PHONE.wa}?text=${encodeURIComponent(c.waText)}`} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-sunset wa-big" href={waHref} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon />{c.wa}
             </a>
             <h2>{c.side.phoneLabel}</h2>

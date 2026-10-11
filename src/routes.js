@@ -8,6 +8,7 @@ export const ROUTES = {
   work: { tr: '/calismalar', en: '/en/work' },
   about: { tr: '/hakkimizda', en: '/en/about' },
   contact: { tr: '/iletisim', en: '/en/contact' },
+  privacy: { tr: '/gizlilik', en: '/en/privacy' },
 }
 
 export const langFromPath = (pathname) => (pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'tr')

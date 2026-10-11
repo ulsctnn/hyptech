@@ -11,6 +11,7 @@ import { WhatsAppFloat } from './components/ui.jsx'
 import { useHead, useLang } from './i18n.jsx'
 import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Privacy from './pages/Privacy.jsx'
 
 const PAGES = {
   home: <Home />,
@@ -18,6 +19,7 @@ const PAGES = {
   work: <Work />,
   about: <About />,
   contact: <Contact />,
+  privacy: <Privacy />,
 }
 
 function ScrollToTop() {

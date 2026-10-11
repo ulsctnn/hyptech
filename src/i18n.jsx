@@ -9,7 +9,7 @@ export const PHONE = { display: '+90 546 267 26 05', tel: '+905462672605', wa: '
 export const INSTAGRAM = { handle: '@hyptechstudio', url: 'https://www.instagram.com/hyptechstudio/' }
 
 const en = {
-  nav: { skip: 'Skip to content', services: 'Services', work: 'Work', about: 'About', contact: 'Contact', cta: 'Start a project', menu: 'Menu' },
+  nav: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', services: 'Services', work: 'Work', about: 'About', contact: 'Contact', cta: 'Start a project', menu: 'Menu' },
   more: { services: 'All services', about: 'More about us' },
   hero: {
     tag: 'Digital Product Studio',
@@ -74,23 +74,23 @@ const en = {
 }
 
 const tr = {
-  nav: { skip: 'İçeriğe geç', services: 'Hizmetler', work: 'Çalışmalar', about: 'Hakkımızda', contact: 'İletişim', cta: 'Proje başlat', menu: 'Menü' },
+  nav: { skip: 'İçeriğe geç', home: 'Ana sayfa', privacy: 'Gizlilik ve KVKK', services: 'Hizmetler', work: 'Çalışmalar', about: 'Hakkımızda', contact: 'İletişim', cta: 'Proje başlat', menu: 'Menü' },
   more: { services: 'Tüm hizmetler', about: 'Bizi daha yakından tanıyın' },
   hero: {
     tag: 'Dijital Ürün Stüdyosu',
     l1: 'Fikirden', l2: 'ürüne.',
     aria: 'Fikirden ürüne.',
     sub: 'İşletmeler için dijital ürünler tasarlıyor ve geliştiriyoruz: web siteleri, uygulamalar, yazılımlar ve yapay zekâ araçları. Hepsi tam sizin çalışma biçiminize göre.',
-    cta1: 'Fikrini getir', cta2: 'Neler yaptığımızı gör',
+    cta1: 'Fikrinizi getirin', cta2: 'Çalışmalarımızı görün',
   },
-  marquee: ['Web', 'Mobil', 'Yazılım', 'Yapay Zeka', 'Otomasyon', 'Entegrasyon'],
+  marquee: ['Web', 'Mobil', 'Yazılım', 'Yapay Zekâ', 'Otomasyon', 'Entegrasyon'],
   caps: {
-    eyebrow: 'Neler yapıyoruz', h: 'Web. Mobil.', hGrad: 'Yazılım. Yapay zekâ.',
+    eyebrow: 'Neler yapıyoruz', h: 'Web. Mobil.', hGrad: 'Yazılım. Yapay Zekâ.',
     intro: 'Tek bir hizmet değil, esnek bir teknoloji ortağı. İyileştirilebilen, otomatikleştirilebilen, dijitalleştirilebilen ya da ürüne dönüştürülebilen her süreç için çözüm kuruyoruz.',
     items: [
-      { title: 'Web', text: 'Modern, responsive, hızlı ve ölçeklenebilir web deneyimleri, etkili bir landing page’den eksiksiz bir platforma.', chips: ['Kurumsal siteler', 'Landing page', 'E-ticaret', 'Web uygulamaları', 'İnteraktif & 3D'] },
-      { title: 'Mobil', text: 'Gerçek kullanıcılar ve gerçek iş süreçleri için tasarlanmış iOS ve Android uygulamaları.', chips: ['Tüketici uygulamaları', 'Rezervasyon', 'Pazaryerleri', 'Şirket içi uygulamalar', 'Cross-platform'] },
-      { title: 'Yazılım', text: 'İhtiyaçlarınıza göre şekillenen özel araçlar.', chips: ['Dashboard', 'Yönetim paneli', 'CRM', 'Stok'] },
+      { title: 'Web', text: 'Modern, mobil uyumlu, hızlı ve ölçeklenebilir web deneyimleri: etkili bir tanıtım sayfasından eksiksiz bir platforma.', chips: ['Kurumsal siteler', 'Tanıtım sayfası', 'E-ticaret', 'Web uygulamaları', 'İnteraktif & 3D'] },
+      { title: 'Mobil', text: 'Gerçek kullanıcılar ve gerçek iş süreçleri için tasarlanmış iOS ve Android uygulamaları.', chips: ['Tüketici uygulamaları', 'Rezervasyon', 'Pazaryerleri', 'Şirket içi uygulamalar', 'Çoklu platform'] },
+      { title: 'Yazılım', text: 'İhtiyaçlarınıza göre şekillenen özel araçlar.', chips: ['Kontrol paneli', 'Yönetim paneli', 'CRM', 'Stok'] },
       { title: 'Yapay Zekâ', text: 'Hizmet kalitesini ve verimliliği artıran asistanlar ve ajanlar.', chips: ['Chatbot', 'RAG sistemleri', 'AI ajanları', 'Akıllı arama'] },
       { title: 'Otomasyon', text: 'Araçları ve iş akışlarını birbirine bağlayıp tekrarlayan işleri ortadan kaldırıyoruz.', chips: ['API', 'Ödeme', 'Bildirimler', 'Veri akışları'] },
     ],
@@ -102,17 +102,17 @@ const tr = {
       ['Anla', 'Fikir, iş modeli, iş akışı, problem ve hedef kullanıcı.'],
       ['Tasarla', 'Ürün yapısı, kullanıcı deneyimi, görsel yön, özellikler ve mimari.'],
       ['Geliştir', 'Modern teknolojiler ve verimli, yapay zekâ destekli mühendislik süreci.'],
-      ['Yayınla', 'Dağıtım, test, entegrasyonlar ve canlıya hazırlık.'],
+      ['Yayınla', 'Yayına alma, test, entegrasyonlar ve canlıya hazırlık.'],
       ['İyileştir', 'Yeni özellikler, optimizasyon, otomasyon, analitik ve entegrasyonlar.'],
     ],
   },
   products: {
-    eyebrow: 'Ürünler', h: 'İşinizin işleyişine göre', hGrad: 'inşa edilir.', more: 'Ve daha fazlası',
+    eyebrow: 'Ürünler', h: 'İşinizin çalışma şekline göre', hGrad: 'geliştirilir.', more: 'Ve daha fazlası',
     items: [
-      'Kurumsal web siteleri', 'Landing page', 'E-ticaret platformları', 'Web uygulamaları',
-      'iOS & Android uygulamaları', 'SaaS ürünleri', 'Yönetim panelleri & dashboard', 'QR menü sistemleri',
+      'Kurumsal web siteleri', 'Tanıtım sayfaları', 'E-ticaret platformları', 'Web uygulamaları',
+      'iOS & Android uygulamaları', 'SaaS ürünleri', 'Yönetim ve kontrol panelleri', 'QR menü sistemleri',
       'Rezervasyon & randevu', 'CRM sistemleri', 'Stok & sipariş yönetimi', 'Ödeme entegrasyonları',
-      'API entegrasyonları', 'AI chatbotlar', 'AI ajanları & otomasyon', 'RAG bilgi sistemleri',
+      'API entegrasyonları', 'Yapay zekâ chatbotları', 'Yapay zekâ ajanları ve otomasyon', 'RAG bilgi sistemleri',
       'Özel yazılımlar', 'İnteraktif & 3D web',
     ],
   },
@@ -121,15 +121,15 @@ const tr = {
     text: 'İşletmeler katı yazılımlara uyum sağlamak zorunda kalmamalı. Yazılım işletmeye uyum sağlamalı, bu yüzden hiçbir müşteriyi aynı şablona sıkıştırmıyoruz.',
   },
   who: {
-    eyebrow: 'Kimlerle çalışıyoruz', h: 'Bir sorununuz mu var, yoksa sadece', hGrad: 'bir kıvılcım mı?',
+    eyebrow: 'Kimlerle çalışıyoruz', h: 'Bir sorununuz mu var, yoksa sadece', hGrad: 'bir fikir kıvılcımı mı?',
     items: [
-      'Startup’lar', 'Küçük işletmeler', 'Büyüyen şirketler', 'Restoran & konaklama',
+      'Girişimler', 'Küçük işletmeler', 'Büyüyen şirketler', 'Restoran & konaklama',
       'Profesyonel hizmet sağlayıcılar', 'E-ticaret markaları', 'İçerik üreticileri', 'Ajanslar',
       'Girişimciler', 'İç süreçlerini dijitalleştiren ekipler',
     ],
   },
   cta: {
-    h1: 'Hadi', h2: 'inşa edelim.',
+    h1: 'Hadi', h2: 'başlayalım.',
     text: '“Bunu yönetmenin daha iyi bir yolu lazım.” “Bu otomatikleştirilebilir mi?” Tek bir cümleyle başlayın, biz onu ürüne dönüştürelim.',
   },
   footer: {
@@ -159,6 +159,14 @@ export function LangProvider({ children }) {
 }
 
 export const useLang = () => useContext(LangContext)
+
+// wa.me link whose prefilled text ends with the page it was opened from, e.g. "(Kaynak: Hizmetler)".
+// Conversations then show which page produced them, without any tracking script.
+export function useWaHref() {
+  const { t, key } = useLang()
+  const page = t.nav[key ?? 'home']
+  return `https://wa.me/${PHONE.wa}?text=${encodeURIComponent(`${t.contact.waText} (${t.contact.waSource}: ${page})`)}`
+}
 
 // Keeps title, description, canonical, hreflang and social tags in sync with the page after client-side navigation.
 export function useHead() {

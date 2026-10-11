@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Arrow, InstagramIcon, MailIcon, PinIcon, Reveal, ShaderCanvas, WhatsAppIcon } from './ui.jsx'
-import { EMAIL, INSTAGRAM, PHONE, useLang } from '../i18n.jsx'
+import { EMAIL, INSTAGRAM, PHONE, useLang, useWaHref } from '../i18n.jsx'
 
 export function Cta() {
   const { t, path } = useLang()
@@ -23,6 +23,7 @@ export function Cta() {
 export function Footer() {
   const { t, path } = useLang()
   const f = t.footer
+  const waHref = useWaHref()
   return (
     <footer>
       <div className="wrap">
@@ -40,7 +41,7 @@ export function Footer() {
           </div>
           <div>
             <h2 className="foot-h">{f.hi}</h2>
-            <a href={`https://wa.me/${PHONE.wa}?text=${encodeURIComponent(t.contact.waText)}`} target="_blank" rel="noopener noreferrer" className="ig-link">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="ig-link">
               <WhatsAppIcon />{PHONE.display}
             </a>
             <a href={`mailto:${EMAIL}`} className="ig-link"><MailIcon />{EMAIL}</a>
@@ -51,7 +52,7 @@ export function Footer() {
           </div>
         </div>
         <div className="legal">
-          <span>© {new Date().getFullYear()} HypTech Studio. {f.rights}</span>
+          <span>© {new Date().getFullYear()} HypTech Studio. {f.rights} <Link to={path('privacy')}>{t.nav.privacy}</Link></span>
           <span>{f.tagline}</span>
         </div>
       </div>
