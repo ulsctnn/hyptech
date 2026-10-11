@@ -104,8 +104,8 @@ const en = {
 const tr = {
   meta: {
     privacy: 'HypTech Studio kişisel verileri nasıl işler: hangi veriler, hangi amaçla, ne kadar süre saklanır ve haklarınızı nasıl kullanabilirsiniz.',
-    home: 'HypTech Studio, iş ihtiyaçlarını ve fikirleri web sitesine, mobil uygulamaya, yazılıma ve yapay zekâ araçlarına dönüştüren bir dijital ürün stüdyosudur.',
-    services: 'Web, mobil, yazılım, yapay zekâ ve otomasyon. HypTech Studio dijital ürünleri fikirden yayına kadar tasarlar ve geliştirir.',
+    home: 'HypTech Studio, iş ihtiyaçlarını ve fikirleri web sitesine, mobil uygulamaya, yazılıma ve yapay zeka araçlarına dönüştüren bir dijital ürün stüdyosudur.',
+    services: 'Web, mobil, yazılım, yapay zeka ve otomasyon. HypTech Studio dijital ürünleri fikirden yayına kadar tasarlar ve geliştirir.',
     work: 'HypTech Studio tarafından gerçek işletmeler için geliştirilen, yayındaki web siteleri ve uygulamalardan seçilmiş projeler.',
     about: 'HypTech Studio bir dijital ürün stüdyosudur. Nasıl çalıştığımızı, nelere inandığımızı ve bir projenin fikirden yayına nasıl ilerlediğini öğrenin.',
     contact: 'HypTech Studio ile projenizi başlatın. WhatsApp, telefon veya e-posta ile yazın, ne geliştirmek ya da çözmek istediğinizi anlatın.',
@@ -118,7 +118,7 @@ const tr = {
   services: {
     eyebrow: 'Hizmetler',
     title: 'Dijital ürünler,', titleGrad: 'baştan sona.',
-    intro: 'Basit bir tanıtım sayfasından mobil uygulamaya, özel bir kontrol panelinden yapay zekâ destekli şirket içi araca kadar. Fikirden yayına esnek bir teknoloji ortağıyız.',
+    intro: 'Basit bir tanıtım sayfasından mobil uygulamaya, özel bir kontrol panelinden yapay zeka destekli şirket içi araca kadar. Fikirden yayına esnek bir teknoloji ortağıyız.',
     includes: 'Neler geliştiriyoruz',
     items: [
       { title: 'Web', tag: 'Modern, mobil uyumlu, hızlı ve ölçeklenebilir web deneyimleri.',
@@ -130,7 +130,7 @@ const tr = {
       { title: 'Yazılım', tag: 'İhtiyaçlarınıza göre tasarlanan özel yazılımlar.',
         text: 'Hazır araçlar işleyişinizi değiştirmenizi istiyorsa, işinize uyan aracı biz geliştiriyoruz.',
         list: ['Kontrol panelleri', 'Yönetim panelleri', 'Şirket içi yönetim araçları', 'CRM sistemleri', 'Sipariş yönetimi', 'Stok sistemleri', 'İş akışı araçları', 'Özel portallar'] },
-      { title: 'Yapay Zekâ', tag: 'Müşteri deneyimini ve günlük operasyonu iyileştiren yapay zekâ.',
+      { title: 'Yapay Zeka', tag: 'Müşteri deneyimini ve günlük operasyonu iyileştiren yapay zeka.',
         text: 'İşletmenizin mevcut çalışma şekline uyan asistanlar, ajanlar ve bilgi sistemleri.',
         list: ['AI asistanlar', 'Chatbot', 'RAG sistemleri', 'AI ajanları', 'Otomatik iş akışları', 'Akıllı arama', 'İçerik ve veri işleme'] },
       { title: 'Otomasyon & Entegrasyon', tag: 'Araçları, platformları ve API’leri bağlayıp tekrarlayan işi azaltıyoruz.',
@@ -143,7 +143,7 @@ const tr = {
     title: 'Gerçek işletmeler için', titleGrad: 'geliştirdiklerimiz.',
     intro: 'Gerçek işletmeler için tasarlayıp yayına aldığımız web siteleri ve uygulamalar.',
     live: 'Yayında', dev: 'Geliştiriliyor', visit: 'Siteyi ziyaret et',
-    filters: { all: 'Tümü', web: 'Web', mobile: 'Mobil', software: 'Yazılım', ai: 'Yapay Zekâ' },
+    filters: { all: 'Tümü', web: 'Web', mobile: 'Mobil', software: 'Yazılım', ai: 'Yapay Zeka' },
     items: [
       { cat: 'web', status: 'live', title: 'Express Visa', text: 'Her dosyayı gerçek uzmanların incelediği, şeffaf fiyatlı ve canlı durum takipli vize başvuru servisi.' },
       { cat: 'web', status: 'live', title: 'Önal Sigorta', text: '1975’ten beri Türkiye genelinde hizmet veren, Elazığ merkezli bağımsız sigorta acentesinin web sitesi.' },
@@ -160,16 +160,16 @@ const tr = {
     storyTitle: 'Biz kimiz',
     story: [
       'Web sitesi geliştirme gibi tek bir hizmetle sınırlı değiliz. Yaklaşımımız daha geniş: her işletmenin, girişimin ya da projenin ihtiyacına göre dijital çözümler tasarlıyor ve geliştiriyoruz.',
-      'Sonuç bir web sitesi, bir uygulama, bir yapay zekâ asistanı, bir yönetim paneli, bir otomasyon sistemi ya da tamamen özel bir yazılım olabilir. Şablondan değil, işletmenin ihtiyacından yola çıkıyoruz.',
+      'Sonuç bir web sitesi, bir uygulama, bir yapay zeka asistanı, bir yönetim paneli, bir otomasyon sistemi ya da tamamen özel bir yazılım olabilir. Şablondan değil, işletmenin ihtiyacından yola çıkıyoruz.',
     ],
     principlesTitle: 'Nasıl düşünüyoruz',
     principles: [
       ['Ürün odaklı düşünce', 'Sadece teslimata değil ürüne önem veriyoruz. Her proje problemi ve kullanıcıyı anlamakla başlar.'],
       ['Yazılım size uyum sağlar', 'İşletmeler katı yazılımlara göre şekil almamalı. Herkese aynı paketi dayatmak yerine gerçek ihtiyaca göre inşa ediyoruz.'],
-      ['Yapay zekâ destekli, insan kontrolünde', 'Yapay zekâ iş akışımızın parçası, varsayılan olarak sattığımız ürün değil. Daha iyi ürünleri daha hızlı çıkarmamıza yardım ediyor.'],
+      ['Yapay zeka destekli, insan kontrolünde', 'Yapay zeka iş akışımızın parçası, varsayılan olarak sattığımız ürün değil. Daha iyi ürünleri daha hızlı çıkarmamıza yardım ediyor.'],
     ],
-    aiTitle: 'Yapay zekâ destekli mühendislik',
-    aiText: 'Geliştirmeyi hızlandırmak, araştırmayı desteklemek, denemeleri ve prototip sürecini kısaltmak için modern yapay zekâ araçları kullanıyoruz. Değer sadece "yapay zekâ kullanmak" değil. Değer, daha iyi dijital ürünleri daha hızlı teslim etmek.',
+    aiTitle: 'Yapay zeka destekli mühendislik',
+    aiText: 'Geliştirmeyi hızlandırmak, araştırmayı desteklemek, denemeleri ve prototip sürecini kısaltmak için modern yapay zeka araçları kullanıyoruz. Değer sadece "yapay zeka kullanmak" değil. Değer, daha iyi dijital ürünleri daha hızlı teslim etmek.',
     fromTitle: 'Fikirden ürüne',
     fromText: 'Eksiksiz bir teknik şartnameyle gelmenize gerek yok. Tek bir cümleyle gelin, onu pratik bir dijital ürüne dönüştürmenize yardım edelim.',
     quotes: ['"Bunu yönetmenin daha iyi bir yolu lazım."', '"Müşterilerim bunu telefonlarından yapabilsin."', '"Aklımda bir uygulama fikri var."', '"Bu süreç çok zaman alıyor."'],

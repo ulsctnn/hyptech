@@ -80,28 +80,28 @@ const tr = {
     tag: 'Dijital Ürün Stüdyosu',
     l1: 'Fikirden', l2: 'ürüne.',
     aria: 'Fikirden ürüne.',
-    sub: 'İşletmeler için dijital ürünler tasarlıyor ve geliştiriyoruz: web siteleri, uygulamalar, yazılımlar ve yapay zekâ araçları. Hepsi tam sizin çalışma biçiminize göre.',
+    sub: 'İşletmeler için dijital ürünler tasarlıyor ve geliştiriyoruz: web siteleri, uygulamalar, yazılımlar ve yapay zeka araçları. Hepsi tam sizin çalışma biçiminize göre.',
     cta1: 'Fikrinizi getirin', cta2: 'Çalışmalarımızı görün',
   },
-  marquee: ['Web', 'Mobil', 'Yazılım', 'Yapay Zekâ', 'Otomasyon', 'Entegrasyon'],
+  marquee: ['Web', 'Mobil', 'Yazılım', 'Yapay Zeka', 'Otomasyon', 'Entegrasyon'],
   caps: {
-    eyebrow: 'Neler yapıyoruz', h: 'Web. Mobil.', hGrad: 'Yazılım. Yapay Zekâ.',
+    eyebrow: 'Neler yapıyoruz', h: 'Web. Mobil.', hGrad: 'Yazılım. Yapay Zeka.',
     intro: 'Tek bir hizmet değil, esnek bir teknoloji ortağı. İyileştirilebilen, otomatikleştirilebilen, dijitalleştirilebilen ya da ürüne dönüştürülebilen her süreç için çözüm kuruyoruz.',
     items: [
       { title: 'Web', text: 'Modern, mobil uyumlu, hızlı ve ölçeklenebilir web deneyimleri: etkili bir tanıtım sayfasından eksiksiz bir platforma.', chips: ['Kurumsal siteler', 'Tanıtım sayfası', 'E-ticaret', 'Web uygulamaları', 'İnteraktif & 3D'] },
       { title: 'Mobil', text: 'Gerçek kullanıcılar ve gerçek iş süreçleri için tasarlanmış iOS ve Android uygulamaları.', chips: ['Tüketici uygulamaları', 'Rezervasyon', 'Pazaryerleri', 'Şirket içi uygulamalar', 'Çoklu platform'] },
       { title: 'Yazılım', text: 'İhtiyaçlarınıza göre şekillenen özel araçlar.', chips: ['Kontrol paneli', 'Yönetim paneli', 'CRM', 'Stok'] },
-      { title: 'Yapay Zekâ', text: 'Hizmet kalitesini ve verimliliği artıran asistanlar ve ajanlar.', chips: ['Chatbot', 'RAG sistemleri', 'AI ajanları', 'Akıllı arama'] },
+      { title: 'Yapay Zeka', text: 'Hizmet kalitesini ve verimliliği artıran asistanlar ve ajanlar.', chips: ['Chatbot', 'RAG sistemleri', 'AI ajanları', 'Akıllı arama'] },
       { title: 'Otomasyon', text: 'Araçları ve iş akışlarını birbirine bağlayıp tekrarlayan işleri ortadan kaldırıyoruz.', chips: ['API', 'Ödeme', 'Bildirimler', 'Veri akışları'] },
     ],
   },
   process: {
     eyebrow: 'Yaklaşımımız', h1: 'Anla.', hGrad: 'Tasarla. Geliştir.', h3: 'Yayınla. İyileştir.',
-    intro: 'Sadece proje teslimi değil, ürün odaklı düşünce. Mühendislik, UI/UX, otomasyon ve yapay zekâ destekli iş akışını birleştirerek fikri hızla çalışan ürüne dönüştürüyoruz.',
+    intro: 'Sadece proje teslimi değil, ürün odaklı düşünce. Mühendislik, UI/UX, otomasyon ve yapay zeka destekli iş akışını birleştirerek fikri hızla çalışan ürüne dönüştürüyoruz.',
     steps: [
       ['Anla', 'Fikir, iş modeli, iş akışı, problem ve hedef kullanıcı.'],
       ['Tasarla', 'Ürün yapısı, kullanıcı deneyimi, görsel yön, özellikler ve mimari.'],
-      ['Geliştir', 'Modern teknolojiler ve verimli, yapay zekâ destekli mühendislik süreci.'],
+      ['Geliştir', 'Modern teknolojiler ve verimli, yapay zeka destekli mühendislik süreci.'],
       ['Yayınla', 'Yayına alma, test, entegrasyonlar ve canlıya hazırlık.'],
       ['İyileştir', 'Yeni özellikler, optimizasyon, otomasyon, analitik ve entegrasyonlar.'],
     ],
@@ -112,7 +112,7 @@ const tr = {
       'Kurumsal web siteleri', 'Tanıtım sayfaları', 'E-ticaret platformları', 'Web uygulamaları',
       'iOS & Android uygulamaları', 'SaaS ürünleri', 'Yönetim ve kontrol panelleri', 'QR menü sistemleri',
       'Rezervasyon & randevu', 'CRM sistemleri', 'Stok & sipariş yönetimi', 'Ödeme entegrasyonları',
-      'API entegrasyonları', 'Yapay zekâ chatbotları', 'Yapay zekâ ajanları ve otomasyon', 'RAG bilgi sistemleri',
+      'API entegrasyonları', 'Yapay zeka chatbotları', 'Yapay zeka ajanları ve otomasyon', 'RAG bilgi sistemleri',
       'Özel yazılımlar', 'İnteraktif & 3D web',
     ],
   },
@@ -134,7 +134,7 @@ const tr = {
   },
   footer: {
     desc: 'Dijital Ürün Stüdyosu. İşletmeler için dijital ürünler tasarlıyor ve geliştiriyoruz.',
-    explore: 'Keşfet', hi: 'Bize ulaşın', location: 'Konyaaltı, Antalya, Türkiye', rights: 'Tüm hakları saklıdır.', tagline: 'Web. Mobil. Yazılım. Yapay Zekâ.',
+    explore: 'Keşfet', hi: 'Bize ulaşın', location: 'Konyaaltı, Antalya, Türkiye', rights: 'Tüm hakları saklıdır.', tagline: 'Web. Mobil. Yazılım. Yapay Zeka.',
   },
 }
 

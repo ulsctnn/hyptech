@@ -7,7 +7,7 @@ const TAGLINE = { tr: 'Fikirden ürüne', en: 'From idea to product' }
 const OG_LOCALE = { tr: 'tr_TR', en: 'en_US' }
 const OG_ALT = { tr: 'HypTech Studio, fikirden ürüne', en: 'HypTech Studio, from idea to product' }
 const LD_DESC = {
-  tr: 'Web siteleri, mobil uygulamalar, yazılım sistemleri ve yapay zekâ araçları geliştiren dijital ürün stüdyosu.',
+  tr: 'Web siteleri, mobil uygulamalar, yazılım sistemleri ve yapay zeka araçları geliştiren dijital ürün stüdyosu.',
   en: 'Digital product studio building websites, mobile apps, software systems and AI tools.',
 }
 
