@@ -88,7 +88,8 @@ const en = {
       { h: 'Cookies', p: ['This site does not use cookies and does not store anything in your browser. The language is taken from the address (/en for English).'] },
       { h: 'Your rights', p: ['You can ask whether we process your data, request information, ask us to correct or delete it, object to processing, and claim compensation for damage (KVKK art. 11; GDPR arts. 15 to 21). Write to hello@hyptech.studio and we will answer within 30 days. You can also complain to the Turkish Personal Data Protection Board (KVKK) or, in the EU, to your local supervisory authority.'] },
     ],
-    analytics: { h: 'Visit statistics', p: ['To understand how the site is used, we use an analytics service that does not use cookies, does not store your IP address and does not identify you (Umami). It only counts page views and clicks on our contact links.'] },
+    analytics: { h: 'Visit statistics', p: ['To understand how the site is used and how fast it loads, we use Cloudflare Web Analytics. It does not use cookies, does not store anything in your browser and does not identify you personally. It counts page views and measures page speed.'] },
+    analyticsClicks: { p: ['We also count clicks on our contact links (WhatsApp, phone, email) with Umami, which likewise uses no cookies and does not store your IP address. Only the type of link and the page it was on are recorded, never your number or message.'] },
   },
   contact: {
     eyebrow: 'Contact',
@@ -189,7 +190,8 @@ const tr = {
       { h: 'Çerezler', p: ['Sitemiz çerez kullanmaz ve tarayıcınızda bir şey saklamaz. Dil, adresten anlaşılır (İngilizce için /en).'] },
       { h: 'Haklarınız', p: ['Verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini veya silinmesini isteme, işlemeye itiraz etme ve zarara uğramanız halinde tazminat talep etme haklarına sahipsiniz (KVKK m.11). Başvurunuzu hello@hyptech.studio adresine yazabilirsiniz, en geç 30 gün içinde yanıtlarız. Ayrıca Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz.'] },
     ],
-    analytics: { h: 'Ziyaret istatistikleri', p: ['Sitenin nasıl kullanıldığını anlamak için çerez kullanmayan, IP adresinizi saklamayan ve sizi tanımlamayan bir analiz hizmeti kullanırız (Umami). Yalnızca sayfa görüntüleme ve iletişim bağlantılarına tıklama sayıları toplanır.'] },
+    analytics: { h: 'Ziyaret istatistikleri', p: ['Sitenin nasıl kullanıldığını ve ne kadar hızlı açıldığını anlamak için Cloudflare Web Analytics kullanırız. Çerez kullanmaz, tarayıcınızda bir şey saklamaz ve sizi kişisel olarak tanımlamaz. Sayfa görüntüleme sayılarını ve sayfa hızını ölçer.'] },
+    analyticsClicks: { p: ['İletişim bağlantılarına (WhatsApp, telefon, e-posta) yapılan tıklamaları ayrıca Umami ile sayarız. O da çerez kullanmaz ve IP adresinizi saklamaz. Yalnızca bağlantının türü ve bulunduğu sayfa kaydedilir, numaranız ya da mesajınız asla kaydedilmez.'] },
   },
   contact: {
     eyebrow: 'İletişim',

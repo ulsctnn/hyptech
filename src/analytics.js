@@ -1,6 +1,8 @@
 // Privacy-friendly analytics (Umami: no cookies, no IP storage). Does nothing until a website id is set.
 // 1. Create a website at https://cloud.umami.is for hyptech.studio and copy its Website ID.
-// 2. Paste it below and add the Umami hosts to the CSP in public/_headers (script-src and connect-src).
+// 2. Paste it below and add the Umami hosts to the CSP in public/_headers (script-src https://cloud.umami.is,
+//    connect-src https://api-gateway.umami.dev).
+// Page views and web vitals come from Cloudflare Web Analytics, which Cloudflare injects on its own (allowed in the CSP).
 export const ANALYTICS = { umamiId: '' }
 
 // Where on the page a link sits, so click events say which button was used.

@@ -6,8 +6,10 @@ import { useLang } from '../i18n.jsx'
 export default function Privacy() {
   const { t } = useLang()
   const p = t.privacy
-  // The analytics paragraph only appears once the analytics service is actually switched on.
-  const sections = ANALYTICS.umamiId ? [...p.sections, p.analytics] : p.sections
+  // Cloudflare Web Analytics is injected by Cloudflare itself, so its paragraph is always shown.
+  // The click-counting sentence is added only once Umami is actually switched on.
+  const analytics = ANALYTICS.umamiId ? { ...p.analytics, p: [...p.analytics.p, ...p.analyticsClicks.p] } : p.analytics
+  const sections = [...p.sections, analytics]
   return (
     <main id="main" tabIndex={-1}>
       <PageHero eyebrow={p.eyebrow} title={p.title} titleGrad={p.titleGrad} intro={p.intro} />
