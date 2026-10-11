@@ -83,7 +83,7 @@ export function MailIcon() {
 
 export function Arrow() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   )
@@ -113,7 +113,7 @@ const icons = {
   ),
 }
 
-export const Icon = ({ name }) => <svg viewBox="0 0 24 24">{icons[name]}</svg>
+export const Icon = ({ name }) => <svg viewBox="0 0 24 24" aria-hidden="true">{icons[name]}</svg>
 
 export function WhatsAppIcon() {
   return (

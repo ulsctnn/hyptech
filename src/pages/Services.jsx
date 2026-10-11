@@ -8,7 +8,7 @@ export default function Services() {
   const s = t.services
   usePageTitle(t.nav.services, 'services')
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <PageHero eyebrow={s.eyebrow} title={s.title} titleGrad={s.titleGrad} intro={s.intro} />
       <section className="sec svc-wrap">
         <div className="wrap">

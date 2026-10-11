@@ -8,7 +8,7 @@ export default function Contact() {
   usePageTitle(t.nav.contact, 'contact')
 
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <PageHero eyebrow={c.eyebrow} title={c.title} titleGrad={c.titleGrad} intro={c.intro} />
       <section className="sec contact-wrap">
         <div className="wrap contact-grid">
@@ -16,11 +16,11 @@ export default function Contact() {
             <a className="btn btn-sunset wa-big" href={`https://wa.me/${PHONE.wa}?text=${encodeURIComponent(c.waText)}`} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon />{c.wa}
             </a>
-            <h3>{c.side.phoneLabel}</h3>
+            <h2>{c.side.phoneLabel}</h2>
             <a className="mail ig-link" href={`tel:${PHONE.tel}`}><PhoneIcon />{PHONE.display}</a>
-            <h3>{c.side.emailLabel}</h3>
+            <h2>{c.side.emailLabel}</h2>
             <a className="mail ig-link" href={`mailto:${EMAIL}`}><MailIcon />{EMAIL}</a>
-            <h3>Instagram</h3>
+            <h2>Instagram</h2>
             <a className="mail ig-link" href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">
               <InstagramIcon />{INSTAGRAM.handle}
             </a>

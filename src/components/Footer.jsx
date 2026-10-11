@@ -32,14 +32,14 @@ export function Footer() {
             <p>{f.desc}</p>
           </div>
           <div>
-            <h4>{f.explore}</h4>
+            <h2 className="foot-h">{f.explore}</h2>
             <Link to="/services">{t.nav.services}</Link>
             <Link to="/work">{t.nav.work}</Link>
             <Link to="/about">{t.nav.about}</Link>
             <Link to="/contact">{t.nav.contact}</Link>
           </div>
           <div>
-            <h4>{f.hi}</h4>
+            <h2 className="foot-h">{f.hi}</h2>
             <a href={`https://wa.me/${PHONE.wa}?text=${encodeURIComponent(t.contact.waText)}`} target="_blank" rel="noopener noreferrer" className="ig-link">
               <WhatsAppIcon />{PHONE.display}
             </a>

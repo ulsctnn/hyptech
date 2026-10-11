@@ -6,7 +6,7 @@ import { usePageTitle } from '../i18n.jsx'
 export default function Home() {
   usePageTitle(null, 'home')
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <Hero />
       <Marquee />
       <Capabilities />

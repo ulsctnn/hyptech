@@ -8,7 +8,7 @@ export default function NotFound() {
   const n = t.notFound
   usePageTitle('404', null, { noindex: true })
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <PageHero eyebrow={n.eyebrow} title={n.title} titleGrad={n.titleGrad} intro={n.intro} />
       <section className="sec">
         <div className="wrap">

@@ -9,7 +9,7 @@ export default function About() {
   const p = t.process
   usePageTitle(t.nav.about, 'about')
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <PageHero eyebrow={a.eyebrow} title={a.title} titleGrad={a.titleGrad} intro={a.intro} />
 
       <section className="sec">

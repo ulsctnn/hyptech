@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Arrow, Reveal, ShaderCanvas } from './ui.jsx'
 import { useLang } from '../i18n.jsx'
@@ -6,12 +6,14 @@ import { useLang } from '../i18n.jsx'
 function LangSwitch() {
   const { lang, setLang } = useLang()
   return (
-    <div className="lang" role="group" aria-label="Language">
+    <div className="lang" role="group" aria-label={lang === 'tr' ? 'Dil' : 'Language'}>
       {['tr', 'en'].map((l) => (
         <button
           key={l}
           type="button"
+          lang={l}
           className={lang === l ? 'on' : ''}
+          aria-label={l === 'tr' ? 'Türkçe' : 'English'}
           aria-pressed={lang === l}
           onClick={() => setLang(l)}
         >
@@ -27,6 +29,8 @@ export function Nav() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const burgerRef = useRef(null)
+  const linksRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30)
@@ -37,6 +41,22 @@ export function Nav() {
   useEffect(() => {
     setOpen(false)
   }, [pathname])
+  // Open menu: lock page scroll, move focus into it, Escape closes and returns focus to the burger.
+  useEffect(() => {
+    if (!open) return
+    document.body.style.overflow = 'hidden'
+    linksRef.current?.querySelector('a')?.focus()
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      burgerRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   const links = [
     ['/services', t.nav.services],
@@ -48,9 +68,10 @@ export function Nav() {
   return (
     <nav className={`${scrolled || open ? 'scrolled' : ''} ${open ? 'open' : ''}`.trim()}>
       <div className="wrap nav-in">
-        <Link to="/" className="logo" aria-label="hyptech">hyptech</Link>
-        <div className="nav-links">
-          {links.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+        <Link to="/" className="logo" aria-label="hyptech" onClick={() => setOpen(false)}>hyptech</Link>
+        <div className="nav-links" id="mnav" ref={linksRef}>
+          {links.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>)}
+          <Link to="/contact" className="btn btn-sunset menu-cta" onClick={() => setOpen(false)}>{t.nav.cta}</Link>
         </div>
         <div className="nav-right">
           <LangSwitch />
@@ -60,6 +81,8 @@ export function Nav() {
             className="burger"
             aria-label={t.nav.menu}
             aria-expanded={open}
+            aria-controls="mnav"
+            ref={burgerRef}
             onClick={() => setOpen((o) => !o)}
           >
             <span /><span />

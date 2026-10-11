@@ -7,7 +7,7 @@ export const PHONE = { display: '+90 546 267 26 05', tel: '+905462672605', wa: '
 export const INSTAGRAM = { handle: '@hyptechstudio', url: 'https://www.instagram.com/hyptechstudio/' }
 
 const en = {
-  nav: { services: 'Services', work: 'Work', about: 'About', contact: 'Contact', cta: 'Start a project', menu: 'Menu' },
+  nav: { skip: 'Skip to content', services: 'Services', work: 'Work', about: 'About', contact: 'Contact', cta: 'Start a project', menu: 'Menu' },
   more: { services: 'All services', about: 'More about us' },
   hero: {
     tag: 'Digital Product Studio',
@@ -72,7 +72,7 @@ const en = {
 }
 
 const tr = {
-  nav: { services: 'Hizmetler', work: 'Çalışmalar', about: 'Hakkımızda', contact: 'İletişim', cta: 'Proje başlat', menu: 'Menü' },
+  nav: { skip: 'İçeriğe geç', services: 'Hizmetler', work: 'Çalışmalar', about: 'Hakkımızda', contact: 'İletişim', cta: 'Proje başlat', menu: 'Menü' },
   more: { services: 'Tüm hizmetler', about: 'Bizi daha yakından tanıyın' },
   hero: {
     tag: 'Dijital Ürün Stüdyosu',

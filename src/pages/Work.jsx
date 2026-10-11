@@ -13,7 +13,7 @@ function Card({ item, meta, w, first }) {
           src={`${meta.img}-640.webp`}
           srcSet={`${meta.img}-640.webp 640w, ${meta.img}-1280.webp 1280w`}
           sizes="(max-width:700px) 100vw, 50vw"
-          width="1280" height="800" alt={item.title} decoding="async"
+          width="1280" height="800" alt="" decoding="async"
           loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined}
           style={meta.pos ? { objectPosition: meta.pos } : undefined}
         />
@@ -30,7 +30,7 @@ function Card({ item, meta, w, first }) {
   return (
     <Reveal as="article" className="work-card">
       {meta.url
-        ? <a href={meta.url} target="_blank" rel="noopener noreferrer" aria-label={`${w.visit}: ${item.title}`}>{body}</a>
+        ? <a href={meta.url} target="_blank" rel="noopener noreferrer">{body}</a>
         : <div className="work-static">{body}</div>}
     </Reveal>
   )
@@ -47,7 +47,7 @@ export default function Work() {
   const shown = items.filter(({ item }) => filter === 'all' || item.cat === filter)
 
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <PageHero eyebrow={w.eyebrow} title={w.title} titleGrad={w.titleGrad} intro={w.intro} />
       <section className="sec work-wrap">
         <div className="wrap">
