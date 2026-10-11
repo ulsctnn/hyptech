@@ -76,7 +76,10 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;
   background:radial-gradient(120% 90% at 20% 10%,#8e3586,transparent 50%),radial-gradient(100% 80% at 90% 20%,#ffb05a,transparent 55%),linear-gradient(160deg,#db0a3c,#ff5a36)}
 .hero canvas,.cta canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(20,4,15,.28) 0%,transparent 28%,transparent 62%,var(--bg) 100%)}
+.hero{--hs:.5}
+/* Text scrim: strongest where the headline and paragraph sit (lower left), feathered out so the right side stays vivid. Tuned for WCAG AA. */
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 72% at 22% 62%,rgba(20,4,15,var(--hs)) 0%,rgba(20,4,15,var(--hs)) 38%,transparent 100%),linear-gradient(to bottom,rgba(20,4,15,calc(var(--hs) * 1.25)) 0%,transparent 22%,transparent 62%,var(--bg) 100%)}
+@media(max-width:700px){.hero{--hs:.45}.hero::after{background:linear-gradient(to bottom,rgba(20,4,15,calc(var(--hs) * .9)) 0%,rgba(20,4,15,var(--hs)) 30%,rgba(20,4,15,var(--hs)) 60%,var(--bg) 100%)}}
 .grain{position:absolute;inset:0;z-index:-1;opacity:.16;mix-blend-mode:overlay;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-in{padding:150px max(24px,5.5vw) 90px;width:100%;max-width:none;margin:0}
