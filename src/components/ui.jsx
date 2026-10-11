@@ -38,7 +38,27 @@ export function Reveal({ as: Tag = 'div', delay, className = '', style, children
 
 export function ShaderCanvas({ id, speed = 1 }) {
   const ref = useRef(null)
-  useEffect(() => startShader(ref.current, speed), [speed])
+  // Start after first paint, and only once the canvas is on screen (the footer CTA is usually far below the fold).
+  useEffect(() => {
+    const canvas = ref.current
+    let stop, idle
+    const start = () => { stop = startShader(canvas, speed) }
+    const schedule = () => {
+      idle = 'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 800 }) : setTimeout(start, 120)
+    }
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      schedule()
+    })
+    io.observe(canvas)
+    return () => {
+      io.disconnect()
+      if ('cancelIdleCallback' in window) cancelIdleCallback(idle)
+      clearTimeout(idle)
+      stop?.()
+    }
+  }, [speed])
   return <canvas id={id} ref={ref} aria-hidden="true" />
 }
 

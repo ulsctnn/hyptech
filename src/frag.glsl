@@ -1,5 +1,9 @@
 
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse;
 vec3 purple=vec3(.557,.208,.525), magenta=vec3(.753,.188,.478), crimson=vec3(.859,.039,.235),
      red=vec3(.973,.184,.208), orange=vec3(1.,.42,.227), amber=vec3(1.,.69,.353), pink=vec3(1.,.647,.659);

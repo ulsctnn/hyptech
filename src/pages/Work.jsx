@@ -5,11 +5,18 @@ import { Reveal } from '../components/ui.jsx'
 import { workMeta } from '../data.js'
 import { useLang, usePageTitle } from '../i18n.jsx'
 
-function Card({ item, meta, w }) {
+function Card({ item, meta, w, first }) {
   const body = (
     <>
       <div className="thumb">
-        <img src={meta.img} alt={item.title} loading="lazy" style={meta.pos ? { objectPosition: meta.pos } : undefined} />
+        <img
+          src={`${meta.img}-640.webp`}
+          srcSet={`${meta.img}-640.webp 640w, ${meta.img}-1280.webp 1280w`}
+          sizes="(max-width:700px) 100vw, 50vw"
+          width="1280" height="800" alt={item.title} decoding="async"
+          loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined}
+          style={meta.pos ? { objectPosition: meta.pos } : undefined}
+        />
         <span className={`badge ${item.status}`}>{item.status === 'live' ? w.live : w.dev}</span>
       </div>
       <div className="work-body">
@@ -59,7 +66,7 @@ export default function Work() {
           </div>
 
           <div className="work-grid">
-            {shown.map(({ item, meta }) => <Card key={item.title} item={item} meta={meta} w={w} />)}
+            {shown.map(({ item, meta }, i) => <Card key={item.title} item={item} meta={meta} w={w} first={i === 0} />)}
           </div>
         </div>
       </section>

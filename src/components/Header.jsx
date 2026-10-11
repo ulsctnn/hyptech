@@ -84,11 +84,11 @@ export function Hero() {
           <span><b style={{ '--d': '.3s' }}>{h.l2}</b></span>
         </h1>
         <div className="hero-sub">
-          <Reveal as="p" delay=".7s">{h.sub}</Reveal>
-          <Reveal className="hero-actions" delay=".85s">
+          <p className="hero-lede">{h.sub}</p>
+          <div className="hero-actions">
             <Link to="/contact" className="btn btn-light">{h.cta1} <Arrow /></Link>
             <Link to="/work" className="btn btn-ghost">{h.cta2}</Link>
-          </Reveal>
+          </div>
         </div>
       </div>
     </header>

@@ -31,14 +31,17 @@ export function startShader(canvas, speed = 1) {
   const uTime = gl.getUniformLocation(prog, 'u_time')
   const uMouse = gl.getUniformLocation(prog, 'u_mouse')
 
-  const scale = Math.min(window.devicePixelRatio || 1, 1.5) * 0.6 // soft gradient, cheap
+  const coarse = matchMedia('(pointer: coarse)').matches // phones and tablets: fewer pixels, 30fps
+  const scale = Math.min(window.devicePixelRatio || 1, 1.5) * (coarse ? 0.4 : 0.6) // soft gradient, cheap
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   const host = canvas.parentElement
   const t0 = performance.now() + Math.random() * 20000
-  let mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5, visible = true, raf = 0
+  let mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5, visible = true, raf = 0, last = 0
 
   function frame(now) {
     if (!visible) return
+    if (coarse && now - last < 33) { raf = requestAnimationFrame(frame); return }
+    last = now
     mx += (tx - mx) * 0.05
     my += (ty - my) * 0.05
     gl.uniform2f(uRes, canvas.width, canvas.height)
@@ -59,6 +62,10 @@ export function startShader(canvas, speed = 1) {
     ty = 1 - (e.clientY - b.top) / b.height
   }
 
+  // On context loss, hide the canvas so the CSS gradient behind it shows instead of a frozen or black frame.
+  const onLost = (e) => { e.preventDefault(); cancelAnimationFrame(raf); canvas.style.display = 'none' }
+  canvas.addEventListener('webglcontextlost', onLost)
+
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
     if (visible && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame) }
@@ -76,6 +83,7 @@ export function startShader(canvas, speed = 1) {
     io.disconnect()
     ro.disconnect()
     host.removeEventListener('pointermove', onMove)
+    canvas.removeEventListener('webglcontextlost', onLost)
     gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
 }
