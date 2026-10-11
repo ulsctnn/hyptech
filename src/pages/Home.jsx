@@ -4,7 +4,7 @@ import { Cta } from '../components/Footer.jsx'
 import { usePageTitle } from '../i18n.jsx'
 
 export default function Home() {
-  usePageTitle(null)
+  usePageTitle(null, 'home')
   return (
     <main>
       <Hero />

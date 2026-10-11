@@ -1,6 +1,18 @@
 // Copy for the inner pages (services, work, about, contact). Home copy lives in i18n.jsx.
 
 const en = {
+  meta: {
+    home: 'HypTech Studio is a digital product studio that turns business needs and ideas into websites, apps, software systems and AI tools.',
+    services: 'Web, mobile, software, AI and automation. HypTech Studio designs and builds digital products end to end, from idea to launch.',
+    work: 'Selected projects by HypTech Studio: live websites and apps built for real businesses.',
+    about: 'HypTech Studio is a digital product studio. Learn how we work, what we believe in and how a project goes from idea to launch.',
+    contact: 'Start a project with HypTech Studio. Message us on WhatsApp, call or email, and tell us what you want to build or fix.',
+  },
+  notFound: {
+    eyebrow: '404', title: 'This page', titleGrad: 'does not exist.',
+    intro: 'The link may be broken or the page may have moved. Head back home or tell us what you were looking for.',
+    home: 'Back to home',
+  },
   services: {
     eyebrow: 'Services',
     title: 'Digital products,', titleGrad: 'end to end.',
@@ -72,6 +84,18 @@ const en = {
 }
 
 const tr = {
+  meta: {
+    home: 'HypTech Studio, iş ihtiyaçlarını ve fikirleri web sitesine, mobil uygulamaya, yazılıma ve yapay zekâ araçlarına dönüştüren bir dijital ürün stüdyosudur.',
+    services: 'Web, mobil, yazılım, yapay zekâ ve otomasyon. HypTech Studio dijital ürünleri fikirden yayına kadar tasarlar ve geliştirir.',
+    work: 'HypTech Studio tarafından gerçek işletmeler için geliştirilen, yayındaki web siteleri ve uygulamalardan seçilmiş projeler.',
+    about: 'HypTech Studio bir dijital ürün stüdyosudur. Nasıl çalıştığımızı, nelere inandığımızı ve bir projenin fikirden yayına nasıl ilerlediğini öğrenin.',
+    contact: 'HypTech Studio ile projenizi başlatın. WhatsApp, telefon veya e-posta ile yazın, ne geliştirmek ya da çözmek istediğinizi anlatın.',
+  },
+  notFound: {
+    eyebrow: '404', title: 'Aradığınız sayfa', titleGrad: 'bulunamadı.',
+    intro: 'Bağlantı hatalı olabilir ya da sayfa taşınmış olabilir. Ana sayfaya dönün ya da ne aradığınızı bize yazın.',
+    home: 'Ana sayfaya dön',
+  },
   services: {
     eyebrow: 'Hizmetler',
     title: 'Dijital ürünler,', titleGrad: 'baştan sona.',

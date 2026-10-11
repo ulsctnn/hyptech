@@ -5,7 +5,7 @@ import { EMAIL, INSTAGRAM, PHONE, useLang, usePageTitle } from '../i18n.jsx'
 export default function Contact() {
   const { t } = useLang()
   const c = t.contact
-  usePageTitle(t.nav.contact)
+  usePageTitle(t.nav.contact, 'contact')
 
   return (
     <main>

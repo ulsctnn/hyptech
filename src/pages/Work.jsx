@@ -32,7 +32,7 @@ function Card({ item, meta, w }) {
 export default function Work() {
   const { t } = useLang()
   const w = t.work
-  usePageTitle(t.nav.work)
+  usePageTitle(t.nav.work, 'work')
   const [filter, setFilter] = useState('all')
 
   const items = w.items.map((item, i) => ({ item, meta: workMeta[i] }))

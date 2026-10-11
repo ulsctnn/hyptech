@@ -6,7 +6,7 @@ import { useLang, usePageTitle } from '../i18n.jsx'
 export default function Services() {
   const { t } = useLang()
   const s = t.services
-  usePageTitle(t.nav.services)
+  usePageTitle(t.nav.services, 'services')
   return (
     <main>
       <PageHero eyebrow={s.eyebrow} title={s.title} titleGrad={s.titleGrad} intro={s.intro} />

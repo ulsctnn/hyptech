@@ -8,6 +8,7 @@ import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
 import { WhatsAppFloat } from './components/ui.jsx'
 import Contact from './pages/Contact.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -28,7 +29,7 @@ export default function App() {
         <Route path="/work" element={<Work />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<Home />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
       <WhatsAppFloat />

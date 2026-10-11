@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import pages from './pages-copy.js'
 
 export const EMAIL = 'hello@hyptech.studio'
@@ -162,11 +163,35 @@ export function LangProvider({ children }) {
 
 export const useLang = () => useContext(LangContext)
 
-// Sets the tab title: "<page> | HypTech Studio" (home passes null for the tagline).
-export function usePageTitle(page) {
-  const { lang } = useLang()
+const SITE = 'https://hyptech.studio'
+
+function setHead(selector, create, attr, value) {
+  let el = document.head.querySelector(selector)
+  if (!el) { el = create(); document.head.appendChild(el) }
+  el.setAttribute(attr, value)
+}
+
+// Sets tab title, meta description, canonical and og:url for the current page.
+// `page` is the page name (null on home, which uses the tagline); `metaKey` picks the description.
+export function usePageTitle(page, metaKey, { noindex = false } = {}) {
+  const { lang, t } = useLang()
+  const { pathname } = useLocation()
   useEffect(() => {
     const tagline = lang === 'tr' ? 'Fikirden ürüne' : 'From idea to product'
-    document.title = `HypTech Studio | ${page ?? tagline}`
-  }, [page, lang])
+    const title = `HypTech Studio | ${page ?? tagline}`
+    const url = SITE + (pathname === '/' ? '/' : pathname.replace(/\/$/, ''))
+    const desc = t.meta?.[metaKey]
+    document.title = title
+    if (desc) {
+      setHead('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' }), 'content', desc)
+      setHead('meta[property="og:description"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:description'); return m }, 'content', desc)
+    }
+    setHead('meta[property="og:title"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:title'); return m }, 'content', title)
+    setHead('meta[property="og:url"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:url'); return m }, 'content', url)
+    if (noindex) document.head.querySelector('link[rel="canonical"]')?.remove()
+    else setHead('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', url)
+    const robots = document.head.querySelector('meta[name="robots"]')
+    if (noindex) setHead('meta[name="robots"]', () => Object.assign(document.createElement('meta'), { name: 'robots' }), 'content', 'noindex')
+    else robots?.remove()
+  }, [page, metaKey, lang, pathname, noindex, t])
 }
