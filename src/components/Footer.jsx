@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Arrow, InstagramIcon, MailIcon, Reveal, ShaderCanvas, WhatsAppIcon } from './ui.jsx'
+import { Arrow, InstagramIcon, MailIcon, PinIcon, Reveal, ShaderCanvas, WhatsAppIcon } from './ui.jsx'
 import { EMAIL, INSTAGRAM, PHONE, useLang } from '../i18n.jsx'
 
 export function Cta() {
@@ -47,6 +47,7 @@ export function Footer() {
             <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="ig-link">
               <InstagramIcon />{INSTAGRAM.handle}
             </a>
+            <span className="loc ig-link"><PinIcon />{f.location}</span>
           </div>
         </div>
         <div className="legal">

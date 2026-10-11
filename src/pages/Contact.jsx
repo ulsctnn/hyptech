@@ -1,5 +1,5 @@
 import { PageHero } from '../components/Header.jsx'
-import { InstagramIcon, MailIcon, PhoneIcon, Reveal, WhatsAppIcon } from '../components/ui.jsx'
+import { InstagramIcon, MailIcon, PhoneIcon, PinIcon, Reveal, WhatsAppIcon } from '../components/ui.jsx'
 import { EMAIL, INSTAGRAM, PHONE, useLang, usePageTitle } from '../i18n.jsx'
 
 export default function Contact() {
@@ -24,6 +24,8 @@ export default function Contact() {
             <a className="mail ig-link" href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">
               <InstagramIcon />{INSTAGRAM.handle}
             </a>
+            <h2>{c.side.locationLabel}</h2>
+            <p className="loc ig-link"><PinIcon />{c.side.location}</p>
           </Reveal>
         </div>
       </section>

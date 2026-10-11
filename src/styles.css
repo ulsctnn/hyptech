@@ -54,6 +54,7 @@ nav.scrolled{background:rgba(20,4,15,.6);backdrop-filter:blur(18px) saturate(1.4
 @media(hover:hover){.lang button:hover{color:#fff}}
 .lang button.on{background:#fff;color:#2a0615}
 .nav-links a{position:relative;padding:6px 0}
+nav:not(.scrolled) .nav-links a,nav:not(.scrolled) .logo{text-shadow:0 0 12px rgba(20,4,15,.75),0 0 30px rgba(20,4,15,.55)}
 .menu-cta{display:none}
 .nav-links a.active{opacity:1}
 .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--sunset)}
@@ -76,20 +77,23 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;
   background:radial-gradient(120% 90% at 20% 10%,#8e3586,transparent 50%),radial-gradient(100% 80% at 90% 20%,#ffb05a,transparent 55%),linear-gradient(160deg,#db0a3c,#ff5a36)}
 .hero canvas,.cta canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2}
-.hero{--hs:.5}
+.hero{--hs:0;--g:.28}
 /* Text scrim: strongest where the headline and paragraph sit (lower left), feathered out so the right side stays vivid. Tuned for WCAG AA. */
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 72% at 22% 62%,rgba(20,4,15,var(--hs)) 0%,rgba(20,4,15,var(--hs)) 38%,transparent 100%),linear-gradient(to bottom,rgba(20,4,15,calc(var(--hs) * 1.25)) 0%,transparent 22%,transparent 62%,var(--bg) 100%)}
-@media(max-width:700px){.hero{--hs:.45}.hero::after{background:linear-gradient(to bottom,rgba(20,4,15,calc(var(--hs) * .9)) 0%,rgba(20,4,15,var(--hs)) 30%,rgba(20,4,15,var(--hs)) 60%,var(--bg) 100%)}}
+@media(max-width:700px){.hero{--g:.34}.hero::after{background:linear-gradient(to bottom,rgba(20,4,15,calc(var(--hs) * .9)) 0%,rgba(20,4,15,var(--hs)) 30%,rgba(20,4,15,var(--hs)) 60%,var(--bg) 100%)}}
 .grain{position:absolute;inset:0;z-index:-1;opacity:.16;mix-blend-mode:overlay;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-in{padding:150px max(24px,5.5vw) 90px;width:100%;max-width:none;margin:0}
 .hero .tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(20,4,15,.34);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);font-family:var(--display);font-size:14px;letter-spacing:.02em;margin-bottom:34px}
 .hero .tag i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-.hero h1{font-size:clamp(52px,10.5vw,168px);font-weight:600;letter-spacing:-.055em;line-height:.9;color:#fff;text-shadow:0 8px 60px rgba(120,0,40,.25)}
+.hero h1{font-size:clamp(52px,10.5vw,168px);font-weight:600;letter-spacing:-.055em;line-height:.9;color:#fff}
+/* soft dark glow behind the headline; a pseudo-element because the line spans clip their own text-shadow to a box */
+.hero h1{position:relative;width:fit-content}
+.hero h1::before{content:"";position:absolute;inset:-22% -16% -14% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(20,4,15,calc(var(--g) * .85)) 0%,rgba(20,4,15,calc(var(--g) * .6)) 45%,rgba(20,4,15,calc(var(--g) * .22)) 75%,transparent 100%)}
 .hero h1 span{display:block}
 .hero-sub{display:flex;flex-wrap:wrap;gap:30px 60px;justify-content:space-between;align-items:flex-end;margin-top:48px}
-.hero-sub p{max-width:520px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:rgba(255,255,255,.92)}
+.hero-sub p{max-width:520px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:#fff;text-shadow:0 0 14px rgba(20,4,15,calc(var(--g) * 1.2)),0 0 36px rgba(20,4,15,var(--g)),0 0 70px rgba(20,4,15,calc(var(--g) * .6))}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
 
 /* MARQUEE */
@@ -159,10 +163,11 @@ section{position:relative}
 /* CTA */
 .cta{position:relative;margin:0 24px 24px;border-radius:40px;overflow:hidden;isolation:isolate;clip-path:inset(0 round 40px);-webkit-clip-path:inset(0 round 40px);transform:translateZ(0);min-height:640px;display:flex;align-items:center;text-align:center;
   background:linear-gradient(150deg,#8e3586,#db0a3c 45%,#ff7a3d)}
-.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 65% at 50% 50%,rgba(20,4,15,.5),transparent 80%)}
+.cta{--g:.28}
 .cta-in{width:100%;padding:90px 24px}
-.cta h2{font-size:clamp(46px,9vw,150px);letter-spacing:-.055em;line-height:.9;color:#fff}
-.cta p{font-size:clamp(18px,2vw,24px);margin:30px auto 46px;max-width:520px;color:#fff;text-shadow:0 1px 18px rgba(20,4,15,.45)}
+.cta h2{position:relative;width:fit-content;max-width:100%;margin-inline:auto;font-size:clamp(46px,9vw,150px);letter-spacing:-.055em;line-height:.9;color:#fff}
+.cta h2::before{content:"";position:absolute;inset:-22% -16% -14% -16%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(20,4,15,calc(var(--g) * .85)) 0%,rgba(20,4,15,calc(var(--g) * .6)) 45%,rgba(20,4,15,calc(var(--g) * .22)) 75%,transparent 100%)}
+.cta p{font-size:clamp(18px,2vw,24px);margin:30px auto 46px;max-width:520px;color:#fff;text-shadow:0 0 14px rgba(20,4,15,calc(var(--g) * 1.2)),0 0 36px rgba(20,4,15,var(--g)),0 0 70px rgba(20,4,15,calc(var(--g) * .6))}
 .cta .btn{font-size:18px;padding:18px 36px}
 
 /* FOOTER */
@@ -366,3 +371,9 @@ main:focus{outline:none}
 @media(max-width:600px){.wa-float{right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}}
 @media(hover:none){.hero .tag,.btn-ghost,.lang,.hero .tag{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.hero .tag i{animation:none}}
+
+/* location line: plain text, not a link */
+.foot .loc{padding:4px 0;font-family:var(--display);font-size:18px}
+.legal{padding-right:72px}
+.contact-side .loc{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;min-height:44px}
+.contact-side .loc .ig-ico{width:26px;height:26px}

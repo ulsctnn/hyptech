@@ -67,7 +67,7 @@ const en = {
   },
   footer: {
     desc: 'Digital Product Studio. We design and build digital products for businesses.',
-    explore: 'Explore', hi: 'Say hi', rights: 'All rights reserved.', tagline: 'Web. Mobile. Software. AI.',
+    explore: 'Explore', hi: 'Say hi', location: 'Konyaaltı, Antalya, Türkiye', rights: 'All rights reserved.', tagline: 'Web. Mobile. Software. AI.',
   },
 }
 
@@ -132,7 +132,7 @@ const tr = {
   },
   footer: {
     desc: 'Dijital Ürün Stüdyosu. İşletmeler için dijital ürünler tasarlıyor ve geliştiriyoruz.',
-    explore: 'Keşfet', hi: 'Bize ulaşın', rights: 'Tüm hakları saklıdır.', tagline: 'Web. Mobil. Yazılım. Yapay Zekâ.',
+    explore: 'Keşfet', hi: 'Bize ulaşın', location: 'Konyaaltı, Antalya, Türkiye', rights: 'Tüm hakları saklıdır.', tagline: 'Web. Mobil. Yazılım. Yapay Zekâ.',
   },
 }
 

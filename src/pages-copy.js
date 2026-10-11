@@ -78,7 +78,7 @@ const en = {
     intro: 'Tell us what you are trying to build or fix. A few lines are enough, we will take it from there.',
     wa: 'Message us on WhatsApp', waText: 'Hi HypTech Studio, I would like to talk about a project.', waAria: 'Chat on WhatsApp',
     side: {
-      emailLabel: 'Email', phoneLabel: 'Phone',
+      emailLabel: 'Email', phoneLabel: 'Phone', locationLabel: 'Location', location: 'Konyaaltı, Antalya, Türkiye',
     },
   },
 }
@@ -161,7 +161,7 @@ const tr = {
     intro: 'Ne geliştirmek ya da çözmek istediğinizi anlatın. Birkaç satır yeter, gerisini biz hallederiz.',
     wa: 'WhatsApp’tan yazın', waText: 'Merhaba HypTech Studio, bir proje hakkında konuşmak istiyorum.', waAria: 'WhatsApp’tan yazın',
     side: {
-      emailLabel: 'E-posta', phoneLabel: 'Telefon',
+      emailLabel: 'E-posta', phoneLabel: 'Telefon', locationLabel: 'Konum', location: 'Konyaaltı, Antalya, Türkiye',
     },
   },
 }
