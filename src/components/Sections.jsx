@@ -4,7 +4,7 @@ import { cardMeta } from '../data.js'
 import { useLang } from '../i18n.jsx'
 
 export function Marquee() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const items = [...t.marquee, ...t.marquee]
   return (
     <div className="marquee" aria-hidden="true">
@@ -38,7 +38,7 @@ function Card({ c, meta, index }) {
 }
 
 export function Capabilities() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const c = t.caps
   return (
     <section className="sec" id="what">
@@ -54,7 +54,7 @@ export function Capabilities() {
           {c.items.map((item, i) => <Card key={i} c={item} meta={cardMeta[i]} index={i} />)}
         </div>
         <Reveal className="more">
-          <Link to="/services" className="btn btn-ghost">{t.more.services} <Arrow /></Link>
+          <Link to={path('services')} className="btn btn-ghost">{t.more.services} <Arrow /></Link>
         </Reveal>
       </div>
     </section>
@@ -62,7 +62,7 @@ export function Capabilities() {
 }
 
 export function Process() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const p = t.process
   return (
     <section className="sec process" id="approach">
@@ -84,7 +84,7 @@ export function Process() {
           ))}
         </div>
         <Reveal className="more">
-          <Link to="/about" className="btn btn-ghost">{t.more.about} <Arrow /></Link>
+          <Link to={path('about')} className="btn btn-ghost">{t.more.about} <Arrow /></Link>
         </Reveal>
       </div>
     </section>
@@ -92,7 +92,7 @@ export function Process() {
 }
 
 export function Products() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const p = t.products
   return (
     <section className="sec" id="build">
@@ -103,7 +103,7 @@ export function Products() {
         </div>
         <ul>
           {p.items.map((x) => <Reveal as="li" key={x}>{x}</Reveal>)}
-          <li className="more-li"><Link to="/services">{p.more} →</Link></li>
+          <li className="more-li"><Link to={path('services')}>{p.more} →</Link></li>
         </ul>
       </div>
     </section>
@@ -111,7 +111,7 @@ export function Products() {
 }
 
 export function Philosophy() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const p = t.phil
   return (
     <section className="sec phil">
@@ -127,7 +127,7 @@ export function Philosophy() {
 }
 
 export function Audience() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const w = t.who
   return (
     <section className="sec" id="who" style={{ paddingTop: 0 }}>

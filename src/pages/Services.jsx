@@ -1,12 +1,11 @@
 import { PageHero } from '../components/Header.jsx'
 import { Cta } from '../components/Footer.jsx'
 import { Reveal } from '../components/ui.jsx'
-import { useLang, usePageTitle } from '../i18n.jsx'
+import { useLang } from '../i18n.jsx'
 
 export default function Services() {
   const { t } = useLang()
   const s = t.services
-  usePageTitle(t.nav.services, 'services')
   return (
     <main id="main" tabIndex={-1}>
       <PageHero eyebrow={s.eyebrow} title={s.title} titleGrad={s.titleGrad} intro={s.intro} />

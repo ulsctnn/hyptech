@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ROUTES, keyFromPath, langFromPath, pathFor } from './routes.js'
+import { applyHead, buildHead } from './seo.js'
 import pages from './pages-copy.js'
 
 export const EMAIL = 'hello@hyptech.studio'
@@ -136,62 +138,30 @@ const tr = {
   },
 }
 
-const copy = { en: { ...en, ...pages.en }, tr: { ...tr, ...pages.tr } }
-const STORAGE_KEY = 'hyptech-lang'
-
-const detect = () => {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (Object.hasOwn(copy, saved)) return saved
-  } catch {}
-  return (navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en'
-}
-
+export const copy = { en: { ...en, ...pages.en }, tr: { ...tr, ...pages.tr } }
 const LangContext = createContext(null)
 
+// Language comes from the URL (/en/... is English, everything else Turkish), so each language has its own crawlable pages.
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(detect)
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const lang = langFromPath(pathname)
+  const key = keyFromPath(pathname)
 
-  useEffect(() => {
-    document.documentElement.lang = lang
-    try { localStorage.setItem(STORAGE_KEY, lang) } catch {}
-  }, [lang])
-
-  const value = useMemo(() => ({ lang, setLang, t: copy[lang] }), [lang])
+  const value = useMemo(() => ({
+    lang,
+    key,
+    t: copy[lang],
+    path: (k) => pathFor(lang, k),
+    setLang: (l) => navigate(key ? ROUTES[key][l] : ROUTES.home[l]),
+  }), [lang, key, navigate])
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>
 }
 
 export const useLang = () => useContext(LangContext)
 
-const SITE = 'https://hyptech.studio'
-
-function setHead(selector, create, attr, value) {
-  let el = document.head.querySelector(selector)
-  if (!el) { el = create(); document.head.appendChild(el) }
-  el.setAttribute(attr, value)
-}
-
-// Sets tab title, meta description, canonical and og:url for the current page.
-// `page` is the page name (null on home, which uses the tagline); `metaKey` picks the description.
-export function usePageTitle(page, metaKey, { noindex = false } = {}) {
-  const { lang, t } = useLang()
-  const { pathname } = useLocation()
-  useEffect(() => {
-    const tagline = lang === 'tr' ? 'Fikirden ürüne' : 'From idea to product'
-    const title = `HypTech Studio | ${page ?? tagline}`
-    const url = SITE + (pathname === '/' ? '/' : pathname.replace(/\/$/, ''))
-    const desc = t.meta?.[metaKey]
-    document.title = title
-    if (desc) {
-      setHead('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' }), 'content', desc)
-      setHead('meta[property="og:description"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:description'); return m }, 'content', desc)
-    }
-    setHead('meta[property="og:title"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:title'); return m }, 'content', title)
-    setHead('meta[property="og:url"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:url'); return m }, 'content', url)
-    if (noindex) document.head.querySelector('link[rel="canonical"]')?.remove()
-    else setHead('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', url)
-    const robots = document.head.querySelector('meta[name="robots"]')
-    if (noindex) setHead('meta[name="robots"]', () => Object.assign(document.createElement('meta'), { name: 'robots' }), 'content', 'noindex')
-    else robots?.remove()
-  }, [page, metaKey, lang, pathname, noindex, t])
+// Keeps title, description, canonical, hreflang and social tags in sync with the page after client-side navigation.
+export function useHead() {
+  const { lang, key, t } = useLang()
+  useEffect(() => { applyHead(buildHead(lang, key, t)) }, [lang, key, t])
 }

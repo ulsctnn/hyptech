@@ -25,7 +25,7 @@ function LangSwitch() {
 }
 
 export function Nav() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -59,23 +59,23 @@ export function Nav() {
   }, [open])
 
   const links = [
-    ['/services', t.nav.services],
-    ['/work', t.nav.work],
-    ['/about', t.nav.about],
-    ['/contact', t.nav.contact],
+    [path('services'), t.nav.services],
+    [path('work'), t.nav.work],
+    [path('about'), t.nav.about],
+    [path('contact'), t.nav.contact],
   ]
 
   return (
     <nav className={`${scrolled || open ? 'scrolled' : ''} ${open ? 'open' : ''}`.trim()}>
       <div className="wrap nav-in">
-        <Link to="/" className="logo" aria-label="hyptech" onClick={() => setOpen(false)}>hyptech</Link>
+        <Link to={path('home')} className="logo" aria-label="hyptech" onClick={() => setOpen(false)}>hyptech</Link>
         <div className="nav-links" id="mnav" ref={linksRef}>
           {links.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>)}
-          <Link to="/contact" className="btn btn-sunset menu-cta" onClick={() => setOpen(false)}>{t.nav.cta}</Link>
+          <Link to={path('contact')} className="btn btn-sunset menu-cta" onClick={() => setOpen(false)}>{t.nav.cta}</Link>
         </div>
         <div className="nav-right">
           <LangSwitch />
-          <Link to="/contact" className="btn btn-light nav-cta">{t.nav.cta}</Link>
+          <Link to={path('contact')} className="btn btn-light nav-cta">{t.nav.cta}</Link>
           <button
             type="button"
             className="burger"
@@ -94,7 +94,7 @@ export function Nav() {
 }
 
 export function Hero() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const h = t.hero
   return (
     <header className="hero" id="top">
@@ -109,8 +109,8 @@ export function Hero() {
         <div className="hero-sub">
           <p className="hero-lede">{h.sub}</p>
           <div className="hero-actions">
-            <Link to="/contact" className="btn btn-light">{h.cta1} <Arrow /></Link>
-            <Link to="/work" className="btn btn-ghost">{h.cta2}</Link>
+            <Link to={path('contact')} className="btn btn-light">{h.cta1} <Arrow /></Link>
+            <Link to={path('work')} className="btn btn-ghost">{h.cta2}</Link>
           </div>
         </div>
       </div>

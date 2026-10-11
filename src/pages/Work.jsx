@@ -3,7 +3,7 @@ import { PageHero } from '../components/Header.jsx'
 import { Cta } from '../components/Footer.jsx'
 import { Reveal } from '../components/ui.jsx'
 import { workMeta } from '../data.js'
-import { useLang, usePageTitle } from '../i18n.jsx'
+import { useLang } from '../i18n.jsx'
 
 function Card({ item, meta, w, first }) {
   const body = (
@@ -39,7 +39,6 @@ function Card({ item, meta, w, first }) {
 export default function Work() {
   const { t } = useLang()
   const w = t.work
-  usePageTitle(t.nav.work, 'work')
   const [filter, setFilter] = useState('all')
 
   const items = w.items.map((item, i) => ({ item, meta: workMeta[i] }))

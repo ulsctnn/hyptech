@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { LANGS, ROUTES } from './routes.js'
 import { Nav } from './components/Header.jsx'
 import { Footer } from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
@@ -7,9 +8,17 @@ import Services from './pages/Services.jsx'
 import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
 import { WhatsAppFloat } from './components/ui.jsx'
-import { useLang } from './i18n.jsx'
+import { useHead, useLang } from './i18n.jsx'
 import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
+
+const PAGES = {
+  home: <Home />,
+  services: <Services />,
+  work: <Work />,
+  about: <About />,
+  contact: <Contact />,
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -25,17 +34,16 @@ function ScrollToTop() {
 
 export default function App() {
   const { t } = useLang()
+  useHead()
   return (
     <>
       <a className="skip" href="#main">{t.nav.skip}</a>
       <ScrollToTop />
       <Nav />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/work" element={<Work />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+        {Object.entries(ROUTES).flatMap(([key, paths]) =>
+          LANGS.map((l) => <Route key={key + l} path={paths[l]} element={PAGES[key]} />),
+        )}
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

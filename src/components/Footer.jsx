@@ -3,7 +3,7 @@ import { Arrow, InstagramIcon, MailIcon, PinIcon, Reveal, ShaderCanvas, WhatsApp
 import { EMAIL, INSTAGRAM, PHONE, useLang } from '../i18n.jsx'
 
 export function Cta() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   return (
     <section className="cta" id="contact">
       <ShaderCanvas id="cta-canvas" speed={1.3} />
@@ -12,7 +12,7 @@ export function Cta() {
         <Reveal as="h2">{t.cta.h1}<br />{t.cta.h2}</Reveal>
         <Reveal as="p" delay=".1s">{t.cta.text}</Reveal>
         <Reveal className="cta-actions" delay=".2s">
-          <Link to="/contact" className="btn btn-light">{t.nav.cta} <Arrow /></Link>
+          <Link to={path('contact')} className="btn btn-light">{t.nav.cta} <Arrow /></Link>
           <a href={`mailto:${EMAIL}`} className="btn btn-ghost">{EMAIL}</a>
         </Reveal>
       </div>
@@ -21,7 +21,7 @@ export function Cta() {
 }
 
 export function Footer() {
-  const { t } = useLang()
+  const { t, path } = useLang()
   const f = t.footer
   return (
     <footer>
@@ -33,10 +33,10 @@ export function Footer() {
           </div>
           <div>
             <h2 className="foot-h">{f.explore}</h2>
-            <Link to="/services">{t.nav.services}</Link>
-            <Link to="/work">{t.nav.work}</Link>
-            <Link to="/about">{t.nav.about}</Link>
-            <Link to="/contact">{t.nav.contact}</Link>
+            <Link to={path('services')}>{t.nav.services}</Link>
+            <Link to={path('work')}>{t.nav.work}</Link>
+            <Link to={path('about')}>{t.nav.about}</Link>
+            <Link to={path('contact')}>{t.nav.contact}</Link>
           </div>
           <div>
             <h2 className="foot-h">{f.hi}</h2>

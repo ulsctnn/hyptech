@@ -1,11 +1,10 @@
 import { PageHero } from '../components/Header.jsx'
 import { InstagramIcon, MailIcon, PhoneIcon, PinIcon, Reveal, WhatsAppIcon } from '../components/ui.jsx'
-import { EMAIL, INSTAGRAM, PHONE, useLang, usePageTitle } from '../i18n.jsx'
+import { EMAIL, INSTAGRAM, PHONE, useLang } from '../i18n.jsx'
 
 export default function Contact() {
   const { t } = useLang()
   const c = t.contact
-  usePageTitle(t.nav.contact, 'contact')
 
   return (
     <main id="main" tabIndex={-1}>

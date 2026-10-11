@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-ssr
 .env*
 !.env.example
 *.local
@@ -8,3 +9,4 @@ dist
 
 # audit specs and reports, kept local
 audit/
+.wrangler

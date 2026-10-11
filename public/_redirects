@@ -1,0 +1,5 @@
+# Old English-only URLs from the first deploy
+/services /en/services 301
+/work /en/work 301
+/about /en/about 301
+/contact /en/contact 301
