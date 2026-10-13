@@ -18,7 +18,7 @@ const en = {
     sub: 'We design and build digital products for businesses: websites, apps, software and AI tools, shaped around the way you actually work.',
     cta1: 'Bring your idea', cta2: 'See what we build',
   },
-  marquee: ['Web', 'Mobile', 'Software', 'AI', 'Automation', 'Integrations'],
+  marquee: ['Web', 'Mobile', 'Software', 'AI', 'Automation', 'Social Media', 'Integrations'],
   caps: {
     eyebrow: 'What we do', h: 'Web. Mobile.', hGrad: 'Software. AI.',
     intro: 'Not a single service, but a flexible technology partner. If a process can be improved, automated, digitized or turned into a product, we build around it.',
@@ -28,6 +28,7 @@ const en = {
       { title: 'Software', text: 'Custom tools shaped around your requirements.', chips: ['Dashboards', 'Admin panels', 'CRM', 'Inventory'] },
       { title: 'AI', text: 'Assistants and agents that lift service and productivity.', chips: ['Chatbots', 'RAG systems', 'AI agents', 'Smart search'] },
       { title: 'Automation', text: 'We connect tools and workflows to kill repetitive work.', chips: ['APIs', 'Payments', 'Notifications', 'Data flows'] },
+      { title: 'Social Media', text: 'Social media management run on automation: planning, content and posting handled with less manual work.', chips: ['Content planning', 'AI-assisted content', 'Scheduled posting', 'Reporting'] },
     ],
   },
   process: {
@@ -48,7 +49,7 @@ const en = {
       'iOS & Android apps', 'SaaS products', 'Admin panels & dashboards', 'QR menu systems',
       'Reservation & booking', 'CRM systems', 'Inventory & orders', 'Payment integrations',
       'API integrations', 'AI chatbots', 'AI agents & automation', 'RAG knowledge systems',
-      'Custom software', 'Interactive & 3D web',
+      'Social media management', 'Custom software', 'Interactive & 3D web',
     ],
   },
   phil: {
@@ -83,7 +84,7 @@ const tr = {
     sub: 'İşletmeler için dijital ürünler tasarlıyor ve geliştiriyoruz: web siteleri, uygulamalar, yazılımlar ve yapay zeka araçları. Hepsi tam sizin çalışma biçiminize göre.',
     cta1: 'Fikrinizi getirin', cta2: 'Çalışmalarımızı görün',
   },
-  marquee: ['Web', 'Mobil', 'Yazılım', 'Yapay Zeka', 'Otomasyon', 'Entegrasyon'],
+  marquee: ['Web', 'Mobil', 'Yazılım', 'Yapay Zeka', 'Otomasyon', 'Sosyal Medya', 'Entegrasyon'],
   caps: {
     eyebrow: 'Neler yapıyoruz', h: 'Web. Mobil.', hGrad: 'Yazılım. Yapay Zeka.',
     intro: 'Tek bir hizmet değil, esnek bir teknoloji ortağı. İyileştirilebilen, otomatikleştirilebilen, dijitalleştirilebilen ya da ürüne dönüştürülebilen her süreç için çözüm kuruyoruz.',
@@ -93,6 +94,7 @@ const tr = {
       { title: 'Yazılım', text: 'İhtiyaçlarınıza göre şekillenen özel araçlar.', chips: ['Kontrol paneli', 'Yönetim paneli', 'CRM', 'Stok'] },
       { title: 'Yapay Zeka', text: 'Hizmet kalitesini ve verimliliği artıran asistanlar ve ajanlar.', chips: ['Chatbot', 'RAG sistemleri', 'AI ajanları', 'Akıllı arama'] },
       { title: 'Otomasyon', text: 'Araçları ve iş akışlarını birbirine bağlayıp tekrarlayan işleri ortadan kaldırıyoruz.', chips: ['API', 'Ödeme', 'Bildirimler', 'Veri akışları'] },
+      { title: 'Sosyal Medya', text: 'Otomasyonla yürüttüğümüz sosyal medya yönetimi: planlama, içerik ve paylaşım daha az manuel iş ile.', chips: ['İçerik planı', 'AI destekli içerik', 'Zamanlı paylaşım', 'Raporlama'] },
     ],
   },
   process: {
@@ -113,7 +115,7 @@ const tr = {
       'iOS & Android uygulamaları', 'SaaS ürünleri', 'Yönetim ve kontrol panelleri', 'QR menü sistemleri',
       'Rezervasyon & randevu', 'CRM sistemleri', 'Stok & sipariş yönetimi', 'Ödeme entegrasyonları',
       'API entegrasyonları', 'Yapay zeka chatbotları', 'Yapay zeka ajanları ve otomasyon', 'RAG bilgi sistemleri',
-      'Özel yazılımlar', 'İnteraktif & 3D web',
+      'Sosyal medya yönetimi', 'Özel yazılımlar', 'İnteraktif & 3D web',
     ],
   },
   phil: {

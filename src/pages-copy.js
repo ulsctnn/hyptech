@@ -4,7 +4,7 @@ const en = {
   meta: {
     privacy: 'How HypTech Studio handles personal data: what we collect, why, how long we keep it and how to exercise your rights.',
     home: 'HypTech Studio is a digital product studio that turns business needs and ideas into websites, apps, software systems and AI tools.',
-    services: 'Web, mobile, software, AI and automation. HypTech Studio designs and builds digital products end to end, from idea to launch.',
+    services: 'Web, mobile, software, AI, automation and social media management. HypTech Studio designs and builds digital products end to end, from idea to launch.',
     work: 'Selected projects by HypTech Studio: live websites and apps built for real businesses.',
     about: 'HypTech Studio is a digital product studio. Learn how we work, what we believe in and how a project goes from idea to launch.',
     contact: 'Start a project with HypTech Studio. Message us on WhatsApp, call or email, and tell us what you want to build or fix.',
@@ -35,6 +35,9 @@ const en = {
       { title: 'Automation & Integration', tag: 'We connect tools, platforms and APIs to cut repetitive work.',
         text: 'Less copy-paste, fewer manual steps. Your systems talk to each other so your team does not have to.',
         list: ['API integrations', 'Payment integrations', 'Notifications', 'Automated data flows', 'Business process automation', 'Third-party platforms'] },
+      { title: 'Social Media Management', tag: 'Social media run on automation, so consistency does not depend on someone finding the time.',
+        text: 'We plan, produce and publish your social media with automated workflows and AI-assisted content, so your accounts stay active while you run the business.',
+        list: ['Content planning & calendar', 'AI-assisted post and visual production', 'Scheduled publishing', 'Automated workflows across platforms', 'Performance reporting'] },
     ],
   },
   work: {
@@ -106,7 +109,7 @@ const tr = {
   meta: {
     privacy: 'HypTech Studio kişisel verileri nasıl işler: hangi veriler, hangi amaçla, ne kadar süre saklanır ve haklarınızı nasıl kullanabilirsiniz.',
     home: 'HypTech Studio, iş ihtiyaçlarını ve fikirleri web sitesine, mobil uygulamaya, yazılıma ve yapay zeka araçlarına dönüştüren bir dijital ürün stüdyosudur.',
-    services: 'Web, mobil, yazılım, yapay zeka ve otomasyon. HypTech Studio dijital ürünleri fikirden yayına kadar tasarlar ve geliştirir.',
+    services: 'Web, mobil, yazılım, yapay zeka, otomasyon ve sosyal medya yönetimi. HypTech Studio dijital ürünleri fikirden yayına kadar tasarlar ve geliştirir.',
     work: 'HypTech Studio tarafından gerçek işletmeler için geliştirilen, yayındaki web siteleri ve uygulamalardan seçilmiş projeler.',
     about: 'HypTech Studio bir dijital ürün stüdyosudur. Nasıl çalıştığımızı, nelere inandığımızı ve bir projenin fikirden yayına nasıl ilerlediğini öğrenin.',
     contact: 'HypTech Studio ile projenizi başlatın. WhatsApp, telefon veya e-posta ile yazın, ne geliştirmek ya da çözmek istediğinizi anlatın.',
@@ -137,6 +140,9 @@ const tr = {
       { title: 'Otomasyon & Entegrasyon', tag: 'Araçları, platformları ve API’leri bağlayıp tekrarlayan işi azaltıyoruz.',
         text: 'Daha az kopyala-yapıştır, daha az manuel adım. Sistemleriniz birbiriyle konuşsun, ekibiniz uğraşmasın.',
         list: ['API entegrasyonları', 'Ödeme entegrasyonları', 'Bildirimler', 'Otomatik veri akışları', 'İş süreci otomasyonu', 'Üçüncü parti platformlar'] },
+      { title: 'Sosyal Medya Yönetimi', tag: 'Otomasyonla yürüyen sosyal medya: düzenli paylaşım, birinin vakit bulmasına bağlı kalmaz.',
+        text: 'Sosyal medyanızı otomatik iş akışları ve yapay zeka destekli içerikle planlıyor, üretiyor ve yayınlıyoruz. Siz işinizle ilgilenirken hesaplarınız aktif kalır.',
+        list: ['İçerik planı ve takvim', 'Yapay zeka destekli gönderi ve görsel üretimi', 'Zamanlanmış paylaşım', 'Platformlar arası otomatik iş akışları', 'Performans raporlama'] },
     ],
   },
   work: {
