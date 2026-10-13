@@ -160,12 +160,10 @@ export function LangProvider({ children }) {
 
 export const useLang = () => useContext(LangContext)
 
-// wa.me link whose prefilled text ends with the page it was opened from, e.g. "(Kaynak: Hizmetler)".
-// Conversations then show which page produced them, without any tracking script.
+// wa.me link with the prefilled message.
 export function useWaHref() {
-  const { t, key } = useLang()
-  const page = t.nav[key ?? 'home']
-  return `https://wa.me/${PHONE.wa}?text=${encodeURIComponent(`${t.contact.waText} (${t.contact.waSource}: ${page})`)}`
+  const { t } = useLang()
+  return `https://wa.me/${PHONE.wa}?text=${encodeURIComponent(t.contact.waText)}`
 }
 
 // Keeps title, description, canonical, hreflang and social tags in sync with the page after client-side navigation.

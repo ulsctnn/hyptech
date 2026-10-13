@@ -289,6 +289,7 @@ footer{padding:70px 0 50px}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
 
 .ig-link{display:inline-flex!important;align-items:center;gap:10px}
+.foot .ig-link{display:flex!important}
 .ig-ico{width:20px;height:20px;flex:none}
 .contact-side .mail.ig-link{display:inline-flex}
 .contact-side .mail.ig-link .ig-ico{width:26px;height:26px}
