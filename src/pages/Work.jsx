@@ -1,40 +1,9 @@
 import { useState } from 'react'
-import { PageHero } from '../components/Header.jsx'
-import { Cta } from '../components/Footer.jsx'
-import { Reveal } from '../components/ui.jsx'
+import { DarkHero } from '../components/DarkHero.jsx'
+import { Finale } from '../components/Sections.jsx'
+import { WorkCard } from '../components/WorkCard.jsx'
 import { workMeta } from '../data.js'
 import { useLang } from '../i18n.jsx'
-
-function Card({ item, meta, w, first }) {
-  const body = (
-    <>
-      <div className="thumb">
-        <img
-          src={`${meta.img}-640.webp`}
-          srcSet={`${meta.img}-640.webp 640w, ${meta.img}-1280.webp 1280w`}
-          sizes="(max-width:700px) 100vw, 50vw"
-          width="1280" height="800" alt="" decoding="async"
-          loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined}
-          style={meta.pos ? { objectPosition: meta.pos } : undefined}
-        />
-        <span className={`badge ${item.status}`}>{item.status === 'live' ? w.live : w.dev}</span>
-      </div>
-      <div className="work-body">
-        <span className="cat">{w.filters[item.cat]}</span>
-        <h3>{item.title}</h3>
-        <p>{item.text}</p>
-        {meta.url && <span className="visit">{meta.host} ↗</span>}
-      </div>
-    </>
-  )
-  return (
-    <Reveal as="article" className="work-card">
-      {meta.url
-        ? <a href={meta.url} target="_blank" rel="noopener noreferrer">{body}</a>
-        : <div className="work-static">{body}</div>}
-    </Reveal>
-  )
-}
 
 export default function Work() {
   const { t } = useLang()
@@ -42,34 +11,34 @@ export default function Work() {
   const [filter, setFilter] = useState('all')
 
   const items = w.items.map((item, i) => ({ item, meta: workMeta[i] }))
+  // only the categories that actually have work in them become filters
   const cats = ['all', ...new Set(w.items.map((x) => x.cat))]
+  const count = (key) => (key === 'all' ? items.length : items.filter(({ item }) => item.cat === key).length)
   const shown = items.filter(({ item }) => filter === 'all' || item.cat === filter)
 
   return (
-    <main id="main" tabIndex={-1}>
-      <PageHero eyebrow={w.eyebrow} title={w.title} titleGrad={w.titleGrad} intro={w.intro} />
-      <section className="sec work-wrap">
+    <main id="main" tabIndex={-1} className="work-page">
+      <DarkHero title={[w.title, w.titleGrad]} lede={w.intro} />
+      <section className="wk-sec" data-theme="dark">
         <div className="wrap">
-          <div className="filters" role="group">
+          <div className="wk-filters" role="group" aria-label={w.filterLabel}>
             {cats.map((key) => (
-              <button
-                key={key}
-                type="button"
-                className={filter === key ? 'on' : ''}
-                aria-pressed={filter === key}
-                onClick={() => setFilter(key)}
-              >
-                {w.filters[key]}
+              <button key={key} type="button" className={filter === key ? 'on' : ''} aria-pressed={filter === key} onClick={() => setFilter(key)}>
+                {w.filters[key]}<span>{count(key)}</span>
               </button>
             ))}
           </div>
-
-          <div className="work-grid">
-            {shown.map(({ item, meta }, i) => <Card key={item.title} item={item} meta={meta} w={w} first={i === 0} />)}
+          {/* keyed by the filter: a new selection re-enters as a set, through the same blur as everything else */}
+          <div className="wk-grid" key={filter}>
+            {shown.map(({ item, meta }, i) => (
+              <div className="wk-cell" style={{ '--n': i }} key={item.title}>
+                <WorkCard item={item} meta={meta} w={w} eager={i < 2} sizes="(max-width:760px) 100vw, 50vw" />
+              </div>
+            ))}
           </div>
         </div>
       </section>
-      <Cta />
+      <Finale />
     </main>
   )
 }

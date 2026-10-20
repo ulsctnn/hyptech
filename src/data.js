@@ -7,13 +7,3 @@ export const workMeta = [
   { img: '/work/deniztattoos', url: 'https://www.deniztattoos.com', host: 'deniztattoos.com' },
   { img: '/lumos_logo', pos: 'center 55%' },
 ]
-
-// Non-text card config; all copy lives in i18n.jsx
-export const cardMeta = [
-  { icon: 'web' },
-  { icon: 'mobile' },
-  { icon: 'code' },
-  { icon: 'spark' },
-  { icon: 'flow' },
-  { icon: 'social' },
-]

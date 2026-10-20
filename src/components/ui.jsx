@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { startShader } from '../shader.js'
 import { useLang, useWaHref } from '../i18n.jsx'
 
 // One shared observer: adds .in once an element enters the viewport.
@@ -34,32 +33,6 @@ export function Reveal({ as: Tag = 'div', delay, className = '', style, children
       {children}
     </Tag>
   )
-}
-
-export function ShaderCanvas({ id, speed = 1 }) {
-  const ref = useRef(null)
-  // Start after first paint, and only once the canvas is on screen (the footer CTA is usually far below the fold).
-  useEffect(() => {
-    const canvas = ref.current
-    let stop, idle
-    const start = () => { stop = startShader(canvas, speed) }
-    const schedule = () => {
-      idle = 'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 800 }) : setTimeout(start, 120)
-    }
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      io.disconnect()
-      schedule()
-    })
-    io.observe(canvas)
-    return () => {
-      io.disconnect()
-      if ('cancelIdleCallback' in window) cancelIdleCallback(idle)
-      clearTimeout(idle)
-      stop?.()
-    }
-  }, [speed])
-  return <canvas id={id} ref={ref} aria-hidden="true" />
 }
 
 export function InstagramIcon() {
@@ -98,37 +71,13 @@ export function Arrow() {
   )
 }
 
-const icons = {
-  web: (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="3" />
-      <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
-    </>
-  ),
-  mobile: (
-    <>
-      <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
-      <path d="M11 18.5h2" />
-    </>
-  ),
-  code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
-  spark: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" />,
-  social: (
-    <>
-      <path d="M4 10.5v3a1 1 0 001 1h2.5L14 18.5v-13L7.5 9.5H5a1 1 0 00-1 1z" />
-      <path d="M17.5 9a4 4 0 010 6M19.5 6.5a7.5 7.5 0 010 11" />
-    </>
-  ),
-  flow: (
-    <>
-      <circle cx="6" cy="7" r="2.5" />
-      <circle cx="18" cy="17" r="2.5" />
-      <path d="M8.5 7H14a3 3 0 013 3v4.5M15.5 17H10a3 3 0 01-3-3V9.5" />
-    </>
-  ),
+export function Chevron({ className = 'chev' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  )
 }
-
-export const Icon = ({ name }) => <svg viewBox="0 0 24 24" aria-hidden="true">{icons[name]}</svg>
 
 export function WhatsAppIcon() {
   return (

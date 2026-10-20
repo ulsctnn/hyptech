@@ -1,18 +1,15 @@
 import { Hero } from '../components/Header.jsx'
-import { Audience, Capabilities, Marquee, Philosophy, Process, Products } from '../components/Sections.jsx'
-import { Cta } from '../components/Footer.jsx'
+import { Band, Finale, Philosophy, Process, WhatWeDo } from '../components/Sections.jsx'
 
 export default function Home() {
   return (
-    <main id="main" tabIndex={-1}>
+    <main id="main" tabIndex={-1} className="home">
       <Hero />
-      <Marquee />
-      <Capabilities />
+      <Band />
+      <WhatWeDo />
       <Process />
-      <Products />
       <Philosophy />
-      <Audience />
-      <Cta />
+      <Finale />
     </main>
   )
 }

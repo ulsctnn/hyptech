@@ -1,15 +1,16 @@
 // Head tags per page and language. Used at build time (prerender) and in the browser (client navigation),
 // so crawlers and visitors see the same thing.
-import { LANGS, ROUTES, SITE } from './routes.js'
+import { LANGS, ROUTES, SERVICES, SITE } from './routes.js'
 
 const NAME = 'HypTech Studio'
-const TAGLINE = { tr: 'Fikirden ürüne', en: 'From idea to product' }
+const TAGLINE = { tr: 'Fikrinizi dinliyoruz, ürüne dönüştürüyoruz', en: 'We listen to your idea, we turn it into a product' }
 const OG_LOCALE = { tr: 'tr_TR', en: 'en_US' }
-const OG_ALT = { tr: 'HypTech Studio, fikirden ürüne', en: 'HypTech Studio, from idea to product' }
+const OG_ALT = { tr: 'HypTech Studio: fikrinizi dinliyoruz, ürüne dönüştürüyoruz', en: 'HypTech Studio: we listen to your idea, we turn it into a product' }
 const LD_DESC = {
-  tr: 'Web siteleri, mobil uygulamalar, yazılım sistemleri ve yapay zeka araçları geliştiren dijital ürün stüdyosu.',
-  en: 'Digital product studio building websites, mobile apps, software systems and AI tools.',
+  tr: 'Sosyal medya yönetimi, web siteleri, mobil uygulamalar, özel yazılım, yapay zeka ve otomasyon üzerine çalışan dijital ürün stüdyosu.',
+  en: 'Digital product studio for social media management, websites, mobile apps, custom software, AI and automation.',
 }
+const kindOf = (key) => SERVICES.find((s) => s.key === key)?.kind
 
 const url = (path) => SITE + (path === '/' ? '/' : path)
 
@@ -17,13 +18,21 @@ const url = (path) => SITE + (path === '/' ? '/' : path)
 export function buildHead(lang, key, t) {
   const ogImage = `${SITE}/og-${lang}.jpg`
   if (key === null) {
-    return { lang, key, title: `${NAME} | 404`, description: t.meta.home, robots: 'noindex', canonical: null, alternates: [], ogLocale: OG_LOCALE[lang], ogImage, ogAlt: OG_ALT[lang], ogUrl: `${SITE}/` }
+    return { lang, key, title: `${NAME} | 404`, description: t.meta.home, robots: 'noindex', canonical: null, alternates: [], ogLocale: OG_LOCALE[lang], ogImage, ogAlt: OG_ALT[lang], ogUrl: `${SITE}/`, crumbs: [], service: null }
   }
   const canonical = url(ROUTES[key][lang])
+  const kind = kindOf(key)
+  const pageName = key === 'home' ? null : kind ? t.svc[kind].title : t.nav[key]
+  // breadcrumb trail for structured data: home, (services), this page
+  const crumbs = key === 'home' ? [] : [
+    { name: t.nav.home, url: url(ROUTES.home[lang]) },
+    ...(kind ? [{ name: t.nav.services, url: url(ROUTES.services[lang]) }] : []),
+    { name: kind ? t.svc[kind].name : t.nav[key], url: canonical },
+  ]
   return {
     lang,
     key,
-    title: `${NAME} | ${key === 'home' ? TAGLINE[lang] : t.nav[key]}`,
+    title: `${NAME} | ${pageName ?? TAGLINE[lang]}`,
     description: t.meta[key],
     robots: null,
     canonical,
@@ -35,6 +44,8 @@ export function buildHead(lang, key, t) {
     ogImage,
     ogAlt: OG_ALT[lang],
     ogUrl: canonical,
+    crumbs,
+    service: kind ? { name: t.svc[kind].title, description: t.meta[key], url: canonical } : null,
   }
 }
 
@@ -42,8 +53,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 
 export function headHtml(h) {
   const other = h.lang === 'tr' ? 'en' : 'tr'
-  const ld = {
-    '@context': 'https://schema.org',
+  const org = {
     '@type': 'ProfessionalService',
     '@id': `${SITE}/#org`,
     name: NAME,
@@ -52,13 +62,33 @@ export function headHtml(h) {
     logo: `${SITE}/favicon-512.png`,
     image: h.ogImage,
     description: LD_DESC[h.lang],
+    slogan: TAGLINE[h.lang],
     email: 'hello@hyptech.studio',
     telephone: '+905462672605',
     address: { '@type': 'PostalAddress', addressLocality: 'Konyaaltı, Antalya', addressCountry: 'TR' },
     availableLanguage: ['tr', 'en'],
-    knowsAbout: ['Web development', 'Mobile app development', 'Custom software', 'AI tools', 'Business automation'],
+    knowsAbout: ['Social media management', 'Web development', 'Mobile app development', 'Custom software', 'AI tools', 'Business automation'],
     sameAs: ['https://www.instagram.com/hyptechstudio/'],
   }
+  const graph = [org]
+  if (h.service) {
+    graph.push({
+      '@type': 'Service',
+      name: h.service.name,
+      description: h.service.description,
+      url: h.service.url,
+      provider: { '@id': `${SITE}/#org` },
+      areaServed: 'TR',
+      availableLanguage: ['tr', 'en'],
+    })
+  }
+  if (h.crumbs?.length) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: h.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+    })
+  }
+  const ld = { '@context': 'https://schema.org', '@graph': graph }
   return [
     `<title>${esc(h.title)}</title>`,
     `<meta name="description" content="${esc(h.description)}">`,

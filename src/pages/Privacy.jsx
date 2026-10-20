@@ -1,28 +1,30 @@
-import { PageHero } from '../components/Header.jsx'
-import { Reveal } from '../components/ui.jsx'
-import { ANALYTICS } from '../analytics.js'
+import { DarkHero } from '../components/DarkHero.jsx'
 import { useLang } from '../i18n.jsx'
 
+// A reading surface: a white island with a comfortable measure, and the section list beside it on wide screens.
 export default function Privacy() {
   const { t } = useLang()
   const p = t.privacy
-  // Cloudflare Web Analytics is injected by Cloudflare itself, so its paragraph is always shown.
-  // The click-counting sentence is added only once Umami is actually switched on.
-  const analytics = ANALYTICS.umamiId ? { ...p.analytics, p: [...p.analytics.p, ...p.analyticsClicks.p] } : p.analytics
-  const sections = [...p.sections, analytics]
+  const sections = [...p.sections, p.analytics].map((s, i) => ({ ...s, id: `s${i + 1}` }))
   return (
-    <main id="main" tabIndex={-1}>
-      <PageHero eyebrow={p.eyebrow} title={p.title} titleGrad={p.titleGrad} intro={p.intro} />
-      <section className="sec">
-        <div className="wrap prose">
-          {sections.map((s) => (
-            <Reveal key={s.h}>
-              <h2>{s.h}</h2>
-              {s.p.map((x) => <p key={x}>{x}</p>)}
-              {s.ul && <ul>{s.ul.map((x) => <li key={x}>{x}</li>)}</ul>}
-            </Reveal>
-          ))}
-          <p className="prose-date">{p.updated}</p>
+    <main id="main" tabIndex={-1} className="privacy-page">
+      <DarkHero title={[p.title, p.titleGrad]} lede={p.intro} className="dh-short" />
+      <section className="pv" data-theme="light">
+        <div className="wrap pv-in">
+          <nav className="pv-toc" aria-label={p.toc}>
+            <h2>{p.toc}</h2>
+            <ol>{sections.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.h}</a></li>)}</ol>
+          </nav>
+          <article className="pv-body">
+            {sections.map((s) => (
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+                <h2 id={`${s.id}-h`}>{s.h}</h2>
+                {s.p.map((x) => <p key={x}>{x}</p>)}
+                {s.ul && <ul>{s.ul.map((x) => <li key={x}>{x}</li>)}</ul>}
+              </section>
+            ))}
+            <p className="pv-date">{p.updated}</p>
+          </article>
         </div>
       </section>
     </main>

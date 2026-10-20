@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES, keyFromPath, langFromPath, pathFor } from './routes.js'
 import { applyHead, buildHead } from './seo.js'
+import { saveLang } from './prefs.js'
 import pages from './pages-copy.js'
 
 export const EMAIL = 'hello@hyptech.studio'
@@ -11,28 +12,26 @@ export const INSTAGRAM = { handle: '@hyptechstudio', url: 'https://www.instagram
 const en = {
   nav: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', services: 'Services', work: 'Work', about: 'About', contact: 'Contact', cta: 'Start a project', menu: 'Menu' },
   more: { services: 'All services', about: 'More about us' },
+  notice: { label: 'Privacy notice', text: 'We use no tracking or advertising cookies. Two small cookies remember your language choice and that you closed this notice. Visits are counted anonymously.', ok: 'Got it' },
   hero: {
-    tag: 'Digital Product Studio',
-    l1: 'From idea', l2: 'to product.',
-    aria: 'From idea to product.',
+    hz1: 'Welcome to the', hz2: 'hyptech', hzAria: 'Welcome to the hyptech',
+    l1: 'We listen', l2: 'to your idea.', l3: 'We turn it into a product.',
+    aria: 'We listen to your idea, then turn it into a product.',
     sub: 'We design and build digital products for businesses: websites, apps, software and AI tools, shaped around the way you actually work.',
-    cta1: 'Bring your idea', cta2: 'See what we build',
+    cta2: 'See what we build',
   },
-  marquee: ['Web', 'Mobile', 'Software', 'AI', 'Automation', 'Social Media', 'Integrations'],
   caps: {
-    eyebrow: 'What we do', h: 'Web. Mobile.', hGrad: 'Software. AI.',
+    t1: 'One team.', t2: 'Four crafts.',
     intro: 'Not a single service, but a flexible technology partner. If a process can be improved, automated, digitized or turned into a product, we build around it.',
     items: [
-      { title: 'Web', text: 'Modern, responsive, fast and scalable web experiences, from a sharp landing page to a full platform.', chips: ['Corporate sites', 'Landing pages', 'E-commerce', 'Web apps', 'Interactive & 3D'] },
-      { title: 'Mobile', text: 'iOS and Android apps designed for real users and real business processes.', chips: ['Consumer apps', 'Booking apps', 'Marketplaces', 'Internal company apps', 'Cross-platform'] },
-      { title: 'Software', text: 'Custom tools shaped around your requirements.', chips: ['Dashboards', 'Admin panels', 'CRM', 'Inventory'] },
-      { title: 'AI', text: 'Assistants and agents that lift service and productivity.', chips: ['Chatbots', 'RAG systems', 'AI agents', 'Smart search'] },
-      { title: 'Automation', text: 'We connect tools and workflows to kill repetitive work.', chips: ['APIs', 'Payments', 'Notifications', 'Data flows'] },
-      { title: 'Social Media', text: 'Social media management run on automation: planning, content and posting handled with less manual work.', chips: ['Content planning', 'AI-assisted content', 'Scheduled posting', 'Reporting'] },
+      { kind: 'social', title: 'Social Media', text: 'Social media management run on automation: planning, content and posting handled with less manual work.' },
+      { kind: 'web', title: 'Web', text: 'Modern, responsive, fast and scalable web experiences, from a sharp landing page to a full platform.' },
+      { kind: 'mobile', title: 'Mobile', text: 'iOS and Android apps designed for real users and real business processes.' },
+      { kind: 'software', title: 'Software', text: 'Custom software, AI and automation, shaped around your requirements.' },
     ],
   },
   process: {
-    eyebrow: 'Our approach', h1: 'Understand.', hGrad: 'Design. Build.', h3: 'Launch. Improve.',
+    title: 'Our approach', h1: 'Understand.', hGrad: 'Design. Build.', h3: 'Launch. Improve.',
     intro: 'Product thinking, not just project delivery. We combine engineering, UI/UX, automation and an AI-assisted workflow to get from concept to working product quickly.',
     steps: [
       ['Understand', 'Idea, business model, workflow, problem and target user.'],
@@ -42,27 +41,9 @@ const en = {
       ['Improve', 'New features, optimization, automation, analytics and integrations.'],
     ],
   },
-  products: {
-    eyebrow: 'Products', h: 'Built for the way', hGrad: 'your business works.', more: 'And more',
-    items: [
-      'Corporate websites', 'Landing pages', 'E-commerce platforms', 'Web applications',
-      'iOS & Android apps', 'SaaS products', 'Admin panels & dashboards', 'QR menu systems',
-      'Reservation & booking', 'CRM systems', 'Inventory & orders', 'Payment integrations',
-      'API integrations', 'AI chatbots', 'AI agents & automation', 'RAG knowledge systems',
-      'Social media management', 'Custom software', 'Interactive & 3D web',
-    ],
-  },
   phil: {
-    eyebrow: 'Our philosophy', q1: 'You bring', q2: 'the idea.', qGrad: 'We build the product.',
+    q1: 'You bring', q2: 'the idea.', qGrad: 'We build the product.',
     text: "Businesses shouldn't have to adapt to rigid software. Software should adapt to the business, so we never force a client into the same template.",
-  },
-  who: {
-    eyebrow: 'Who we work with', h: 'Got a problem or just', hGrad: 'a spark?',
-    items: [
-      'Startups', 'Small businesses', 'Growing companies', 'Restaurants & hospitality',
-      'Professional services', 'E-commerce brands', 'Creators', 'Agencies',
-      'Entrepreneurs', 'Teams digitizing internal processes',
-    ],
   },
   cta: {
     h1: "Let's build", h2: 'it.',
@@ -70,35 +51,33 @@ const en = {
   },
   footer: {
     desc: 'Digital Product Studio. We design and build digital products for businesses.',
-    explore: 'Explore', hi: 'Say hi', location: 'Konyaaltı, Antalya, Türkiye', rights: 'All rights reserved.', tagline: 'Web. Mobile. Software. AI.',
+    studio: 'Studio', explore: 'Explore', hi: 'Say hi', location: 'Konyaaltı, Antalya, Türkiye', rights: 'All rights reserved.', tagline: 'Web. Mobile. Software. AI.',
   },
 }
 
 const tr = {
   nav: { skip: 'İçeriğe geç', home: 'Ana sayfa', privacy: 'Gizlilik ve KVKK', services: 'Hizmetler', work: 'Çalışmalar', about: 'Hakkımızda', contact: 'İletişim', cta: 'Proje başlat', menu: 'Menü' },
   more: { services: 'Tüm hizmetler', about: 'Bizi daha yakından tanıyın' },
+  notice: { label: 'Gizlilik bildirimi', text: 'Takip ya da reklam çerezi kullanmıyoruz. İki küçük çerez dil seçiminizi ve bu bildirimi kapattığınızı hatırlar. Ziyaretler anonim olarak sayılır.', ok: 'Tamam' },
   hero: {
-    tag: 'Dijital Ürün Stüdyosu',
-    l1: 'Fikirden', l2: 'ürüne.',
-    aria: 'Fikirden ürüne.',
+    hz1: 'Hoş geldiniz, burası', hz2: 'hyptech', hzAria: 'Hoş geldiniz, burası hyptech',
+    l1: 'Fikrinizi', l2: 'dinliyoruz.', l3: 'Ürüne dönüştürüyoruz.',
+    aria: 'Fikrinizi dinliyoruz, ürüne dönüştürüyoruz.',
     sub: 'İşletmeler için dijital ürünler tasarlıyor ve geliştiriyoruz: web siteleri, uygulamalar, yazılımlar ve yapay zeka araçları. Hepsi tam sizin çalışma biçiminize göre.',
-    cta1: 'Fikrinizi getirin', cta2: 'Çalışmalarımızı görün',
+    cta2: 'Çalışmalarımızı görün',
   },
-  marquee: ['Web', 'Mobil', 'Yazılım', 'Yapay Zeka', 'Otomasyon', 'Sosyal Medya', 'Entegrasyon'],
   caps: {
-    eyebrow: 'Neler yapıyoruz', h: 'Web. Mobil.', hGrad: 'Yazılım. Yapay Zeka.',
+    t1: 'Tek ekip.', t2: 'Dört disiplin.',
     intro: 'Tek bir hizmet değil, esnek bir teknoloji ortağı. İyileştirilebilen, otomatikleştirilebilen, dijitalleştirilebilen ya da ürüne dönüştürülebilen her süreç için çözüm kuruyoruz.',
     items: [
-      { title: 'Web', text: 'Modern, mobil uyumlu, hızlı ve ölçeklenebilir web deneyimleri: etkili bir tanıtım sayfasından eksiksiz bir platforma.', chips: ['Kurumsal siteler', 'Tanıtım sayfası', 'E-ticaret', 'Web uygulamaları', 'İnteraktif & 3D'] },
-      { title: 'Mobil', text: 'Gerçek kullanıcılar ve gerçek iş süreçleri için tasarlanmış iOS ve Android uygulamaları.', chips: ['Tüketici uygulamaları', 'Rezervasyon', 'Pazaryerleri', 'Şirket içi uygulamalar', 'Çoklu platform'] },
-      { title: 'Yazılım', text: 'İhtiyaçlarınıza göre şekillenen özel araçlar.', chips: ['Kontrol paneli', 'Yönetim paneli', 'CRM', 'Stok'] },
-      { title: 'Yapay Zeka', text: 'Hizmet kalitesini ve verimliliği artıran asistanlar ve ajanlar.', chips: ['Chatbot', 'RAG sistemleri', 'AI ajanları', 'Akıllı arama'] },
-      { title: 'Otomasyon', text: 'Araçları ve iş akışlarını birbirine bağlayıp tekrarlayan işleri ortadan kaldırıyoruz.', chips: ['API', 'Ödeme', 'Bildirimler', 'Veri akışları'] },
-      { title: 'Sosyal Medya', text: 'Otomasyonla yürüttüğümüz sosyal medya yönetimi: planlama, içerik ve paylaşım daha az manuel iş ile.', chips: ['İçerik planı', 'AI destekli içerik', 'Zamanlı paylaşım', 'Raporlama'] },
+      { kind: 'social', title: 'Sosyal Medya', text: 'Otomasyonla yürüttüğümüz sosyal medya yönetimi: planlama, içerik ve paylaşım daha az manuel iş ile.' },
+      { kind: 'web', title: 'Web', text: 'Modern, mobil uyumlu, hızlı ve ölçeklenebilir web deneyimleri: etkili bir tanıtım sayfasından eksiksiz bir platforma.' },
+      { kind: 'mobile', title: 'Mobil', text: 'Gerçek kullanıcılar ve gerçek iş süreçleri için tasarlanmış iOS ve Android uygulamaları.' },
+      { kind: 'software', title: 'Yazılım', text: 'İhtiyaçlarınıza göre şekillenen özel yazılım, yapay zeka ve otomasyon.' },
     ],
   },
   process: {
-    eyebrow: 'Yaklaşımımız', h1: 'Anla.', hGrad: 'Tasarla. Geliştir.', h3: 'Yayınla. İyileştir.',
+    title: 'Yaklaşımımız', h1: 'Anla.', hGrad: 'Tasarla. Geliştir.', h3: 'Yayınla. İyileştir.',
     intro: 'Sadece proje teslimi değil, ürün odaklı düşünce. Mühendislik, UI/UX, otomasyon ve yapay zeka destekli iş akışını birleştirerek fikri hızla çalışan ürüne dönüştürüyoruz.',
     steps: [
       ['Anla', 'Fikir, iş modeli, iş akışı, problem ve hedef kullanıcı.'],
@@ -108,27 +87,9 @@ const tr = {
       ['İyileştir', 'Yeni özellikler, optimizasyon, otomasyon, analitik ve entegrasyonlar.'],
     ],
   },
-  products: {
-    eyebrow: 'Ürünler', h: 'İşinizin çalışma şekline göre', hGrad: 'geliştirilir.', more: 'Ve daha fazlası',
-    items: [
-      'Kurumsal web siteleri', 'Tanıtım sayfaları', 'E-ticaret platformları', 'Web uygulamaları',
-      'iOS & Android uygulamaları', 'SaaS ürünleri', 'Yönetim ve kontrol panelleri', 'QR menü sistemleri',
-      'Rezervasyon & randevu', 'CRM sistemleri', 'Stok & sipariş yönetimi', 'Ödeme entegrasyonları',
-      'API entegrasyonları', 'Yapay zeka chatbotları', 'Yapay zeka ajanları ve otomasyon', 'RAG bilgi sistemleri',
-      'Sosyal medya yönetimi', 'Özel yazılımlar', 'İnteraktif & 3D web',
-    ],
-  },
   phil: {
-    eyebrow: 'Felsefemiz', q1: 'Fikir', q2: 'sizden.', qGrad: 'Ürün bizden.',
+    q1: 'Fikir', q2: 'sizden.', qGrad: 'Ürün bizden.',
     text: 'İşletmeler katı yazılımlara uyum sağlamak zorunda kalmamalı. Yazılım işletmeye uyum sağlamalı, bu yüzden hiçbir müşteriyi aynı şablona sıkıştırmıyoruz.',
-  },
-  who: {
-    eyebrow: 'Kimlerle çalışıyoruz', h: 'Bir sorununuz mu var, yoksa sadece', hGrad: 'bir fikir kıvılcımı mı?',
-    items: [
-      'Girişimler', 'Küçük işletmeler', 'Büyüyen şirketler', 'Restoran & konaklama',
-      'Profesyonel hizmet sağlayıcılar', 'E-ticaret markaları', 'İçerik üreticileri', 'Ajanslar',
-      'Girişimciler', 'İç süreçlerini dijitalleştiren ekipler',
-    ],
   },
   cta: {
     h1: 'Hadi', h2: 'başlayalım.',
@@ -136,7 +97,7 @@ const tr = {
   },
   footer: {
     desc: 'Dijital Ürün Stüdyosu. İşletmeler için dijital ürünler tasarlıyor ve geliştiriyoruz.',
-    explore: 'Keşfet', hi: 'Bize ulaşın', location: 'Konyaaltı, Antalya, Türkiye', rights: 'Tüm hakları saklıdır.', tagline: 'Web. Mobil. Yazılım. Yapay Zeka.',
+    studio: 'Stüdyo', explore: 'Keşfet', hi: 'Bize ulaşın', location: 'Konyaaltı, Antalya, Türkiye', rights: 'Tüm hakları saklıdır.', tagline: 'Web. Mobil. Yazılım. Yapay Zeka.',
   },
 }
 
@@ -155,7 +116,7 @@ export function LangProvider({ children }) {
     key,
     t: copy[lang],
     path: (k) => pathFor(lang, k),
-    setLang: (l) => navigate(key ? ROUTES[key][l] : ROUTES.home[l]),
+    setLang: (l) => { saveLang(l); navigate(key ? ROUTES[key][l] : ROUTES.home[l]) }, // picking a language is a choice worth remembering (hyp-lang cookie)
   }), [lang, key, navigate])
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>
 }

@@ -1,10 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hyptech",
+  "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // only the Turkish pages go through the worker (visitors from outside Türkiye are sent to /en, see worker/index.js);
+    // every other file, and all of /en, is served straight from the assets
+    "run_worker_first": ["/", "/hizmetler", "/hizmetler/*", "/calismalar", "/hakkimizda", "/iletisim", "/gizlilik"]
   }
 }

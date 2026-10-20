@@ -6,7 +6,19 @@
 export const ANALYTICS = { umamiId: '' }
 
 // Where on the page a link sits, so click events say which button was used.
-const PLACES = [['.wa-float', 'float'], ['footer', 'footer'], ['.cta', 'cta'], ['.contact-side', 'contact'], ['nav', 'nav'], ['.work-card', 'work'], ['main', 'content']]
+// Order matters: the most specific place first.
+const PLACES = [
+  ['.wa-float', 'float'],
+  ['.mmenu', 'menu'],
+  ['footer', 'footer'],
+  ['.hz', 'hero'],
+  ['.fin', 'closing'],
+  ['.svc-page', 'service'],
+  ['.contact-page', 'contact'],
+  ['.work-card', 'work'],
+  ['nav', 'nav'],
+  ['main', 'content'],
+]
 
 function eventFor(a) {
   const href = a.getAttribute('href') || ''

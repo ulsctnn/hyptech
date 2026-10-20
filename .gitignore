@@ -10,3 +10,7 @@ dist-ssr
 # audit specs and reports, kept local
 audit/
 .wrangler
+
+# brand assets: videos and reels stay local
+brand/*.mp4
+brand/reels/
