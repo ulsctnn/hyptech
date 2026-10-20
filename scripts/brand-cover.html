@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Source of brand/whatsapp-cover.png (1920 x 1080). Dev tool, not deployed.
+       chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1920,1080 --screenshot=brand/whatsapp-cover.png file:///<repo>/scripts/brand-cover.html -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>WhatsApp cover</title>
+<style>
+@font-face{font-family:'Outfit';font-weight:100 900;src:url(../public/fonts/outfit-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Outfit';font-weight:100 900;src:url(../public/fonts/outfit-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0709}
+body{position:relative;font-family:'Outfit',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.glow{position:absolute;inset:0;background:radial-gradient(40% 55% at 16% 8%,rgba(219,10,60,.26),transparent 70%),radial-gradient(42% 58% at 90% 26%,rgba(255,107,58,.16),transparent 70%),radial-gradient(55% 55% at 50% 100%,rgba(142,53,134,.38),transparent 70%)}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,236,224,.6)}
+.planet{position:absolute;left:50%;width:3000px;height:3000px;margin-left:-1500px;top:830px;border-radius:50%;
+  background:radial-gradient(closest-side,#000 0,#000 80%,#1c0718 86%,#5a1450 90.5%,#c8093a 94%,#ff6b3a 96.6%,#ffc58a 98.6%,#fff1e2 99.5%,#ffd9b5 100%);
+  box-shadow:0 0 4px 1px rgba(255,217,181,.95),0 0 90px 8px rgba(255,138,69,.45),0 0 260px 60px rgba(219,10,60,.28),0 0 520px 180px rgba(142,53,134,.18)}
+.copy{position:absolute;left:0;right:0;top:150px;text-align:center}
+.mark{display:inline-block;font-weight:600;font-size:270px;line-height:1;letter-spacing:-.045em;padding:0 .04em .14em;
+  background:linear-gradient(115deg,#8e3586 0%,#db0a3c 28%,#ff4a36 55%,#ff8a45 78%,#ffb05a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.line{margin-top:6px;font-weight:500;font-size:58px;letter-spacing:-.025em;line-height:1.2}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="stars">
+  <i style="left:140px;top:96px"></i><i style="left:340px;top:290px;opacity:.5"></i><i style="left:560px;top:70px"></i><i style="left:760px;top:480px;opacity:.4"></i>
+  <i style="left:990px;top:56px;opacity:.7"></i><i style="left:1230px;top:200px"></i><i style="left:1450px;top:92px;opacity:.5"></i><i style="left:1660px;top:340px"></i>
+  <i style="left:1800px;top:150px;opacity:.6"></i><i style="left:220px;top:560px;opacity:.5"></i><i style="left:1740px;top:560px;opacity:.4"></i><i style="left:480px;top:400px;opacity:.6"></i>
+  <i style="left:1380px;top:470px;opacity:.5"></i><i style="left:90px;top:360px;opacity:.4"></i>
+</div>
+<div class="planet"></div>
+<div class="copy">
+  <div class="mark">hyptech</div>
+  <p class="line">Fikrinizi dinliyoruz, ürüne dönüştürüyoruz.</p>
+</div>
+</body>
+</html>
