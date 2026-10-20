@@ -113,6 +113,8 @@ export function headHtml(h) {
     `<meta name="twitter:description" content="${esc(h.description)}">`,
     `<meta name="twitter:image" content="${h.ogImage}">`,
     `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
+    // Turkish pages draw ş ğ İ from the small subsets (see styles.css): fetch them with the first fonts
+    ...(h.lang === 'tr' ? ['outfit', 'inter'].map((f) => `<link rel="preload" href="/fonts/${f}-tr-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`) : []),
   ].filter(Boolean).join('\n')
 }
 

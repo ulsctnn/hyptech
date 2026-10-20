@@ -65,7 +65,8 @@ export function startStarfield(canvas, { reduce = false } = {}) {
 
   const draw = (now) => {
     if (dead) return
-    if (coarse && now - last < 32) { raf = requestAnimationFrame(draw); return }
+    // phones always, and every page without the comet: the slow twinkle looks the same at 30fps
+    if ((coarse || !comet) && now - last < 30) { raf = requestAnimationFrame(draw); return }
     last = now
     if (++frame % 60 === 0) measure()
     if (comet && frame % (coarse ? 3 : 6) === 0) readAvoid()
@@ -74,13 +75,15 @@ export function startStarfield(canvas, { reduce = false } = {}) {
     ctx.clearRect(0, 0, w, h)
 
     // stars: wrap vertically so the field never runs out
+    // (one colour, the twinkle goes through globalAlpha: no colour string to build and parse per star per frame)
+    ctx.fillStyle = 'rgb(255,236,224)'
     for (const s of stars) {
       const L = LAYERS[s.li]
       const y = (((s.y * h - sy * L.speed * dpr) % h) + h) % h
-      const a = reduce ? L.a : L.a * (0.65 + 0.35 * Math.sin(now * 0.0016 + s.tw))
-      ctx.fillStyle = `rgba(255,236,224,${a})`
+      ctx.globalAlpha = reduce ? L.a : L.a * (0.65 + 0.35 * Math.sin(now * 0.0016 + s.tw))
       ctx.beginPath(); ctx.arc(s.x * w, y, s.r * dpr, 0, Math.PI * 2); ctx.fill()
     }
+    ctx.globalAlpha = 1
 
     if (!comet) { cometA = 0; trail.length = 0; cx = -1; raf = requestAnimationFrame(draw); return }
 

@@ -310,27 +310,46 @@ export function Hero() {
       addEventListener('pointermove', lean, { passive: true })
     }
 
-    let scene, ctx
-    Promise.all([import('../motion/heroScene.js'), fx ? import('../motion/scroll.js') : null]).then(([three, motion]) => {
+    // The 3D form is the heaviest thing on the page and the horizon (opaque, on top) hides it for the first
+    // fifth of the scroll. So it is built once the page has settled (after the intro, when there is one) or as
+    // soon as the visitor starts scrolling, and it only draws while it can be seen.
+    // pacing (measured on a 640vh pin, 540vh of travel): the horizon owns the first 20%, "we listen to your idea"
+    // is on screen from 15% to 58% (about 230vh: one flick of a thumb or a wheel cannot skip it), the morph runs
+    // from there and "we turn it into a product" lands at 74% while the form is still settling, then holds to the end
+    const H = 0.2
+    const A = 0.58
+    const BUILT = A + (1 - A) * 0.37 // 0.74
+    const SEEN = H * 0.5 // the horizon starts to give way here
+    const clamp01 = (x) => Math.min(1, Math.max(0, x))
+    let scene, ctx, sceneLoad, progress = 0
+    const syncScene = () => {
+      scene?.setProgress(clamp01((progress - A) / (1 - A)))
+      scene?.setActive?.(progress >= SEEN)
+    }
+    const loadScene = () => {
+      sceneLoad ??= import('../motion/heroScene.js').then((three) => {
+        if (dead) return
+        scene = three.createHeroScene(root.querySelector('.hero3d-canvas'), { reduce: !fx })
+        syncScene()
+      })
+    }
+    const quiet = () => {
+      const go = () => ('requestIdleCallback' in window ? requestIdleCallback(loadScene, { timeout: 2000 }) : setTimeout(loadScene, 300))
+      if (html.classList.contains('intro')) addEventListener('intro:done', go, { once: true })
+      else go()
+    }
+    quiet()
+    if (fx) import('../motion/scroll.js').then(({ gsap }) => {
       if (dead) return
-      scene = three.createHeroScene(root.querySelector('.hero3d-canvas'), { reduce: !fx })
-      if (!motion) return
-      const { gsap } = motion
-      // pacing (measured on a 640vh pin, 540vh of travel): the horizon owns the first 20%, "we listen to your idea"
-      // is on screen from 15% to 58% (about 230vh: one flick of a thumb or a wheel cannot skip it), the morph runs
-      // from there and "we turn it into a product" lands at 74% while the form is still settling, then holds to the end
-      const H = 0.2
-      const A = 0.58
-      const BUILT = A + (1 - A) * 0.37 // 0.74
-      const clamp = gsap.utils.clamp(0, 1)
       ctx = gsap.context(() => {
         gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: {
             trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.7,
             onUpdate: (st) => {
-              const p = st.progress
-              scene.setProgress(clamp((p - A) / (1 - A)))
+              const p = (progress = st.progress)
+              if (p > 0.03) loadScene()
+              syncScene()
               html.classList.toggle('hz-live', p < H)
               // the type is never scrubbed: crossing a point triggers a full transition (reversed on the way
               // back), so stopping mid-scroll can never leave a line half dissolved

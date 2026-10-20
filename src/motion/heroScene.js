@@ -44,7 +44,7 @@ vec3 shape(vec3 d){
   return mix(blob,box*(1.+n*.012),m);
 }`
 
-const noop = { setProgress() {}, dispose() {} }
+const noop = { setProgress() {}, setActive() {}, dispose() {} }
 
 // probe on a throwaway canvas first: three logs console errors when it cannot get a context
 const hasWebGL = () => {
@@ -115,7 +115,7 @@ export function createHeroScene(canvas, { reduce = false } = {}) {
         sc=mix(sc,vec3(1.,.43,.1),smoothstep(.66,1.,g));
         vec4 diffuseColor=vec4(diffuse*sc,opacity);`)
   }
-  const geo = new THREE.IcosahedronGeometry(1, coarse ? 48 : 80)
+  const geo = new THREE.IcosahedronGeometry(1, coarse ? 40 : 56)
   const hero = new THREE.Mesh(geo, mat)
   scene.add(hero)
 
@@ -169,13 +169,15 @@ export function createHeroScene(canvas, { reduce = false } = {}) {
   }
   lights.add(light)
 
-  let raf = 0, visible = true, last = 0
+  // `active` is false while something opaque covers the canvas (the home horizon): one frame is drawn so the form
+  // is already there when the cover lifts, then nothing until it is wanted again
+  let raf = 0, visible = true, active = true, last = 0
   const loop = (now) => {
     // phones: 30fps is plenty for a slow liquid form and leaves room for the page to scroll smoothly
     if (coarse && now - last < 32) { raf = requestAnimationFrame(loop); return }
     last = now
     render(now)
-    if (visible && !reduce) raf = requestAnimationFrame(loop)
+    if (visible && active && !reduce) raf = requestAnimationFrame(loop)
   }
   const onMove = (e) => {
     tx = (e.clientX / window.innerWidth) * 2 - 1
@@ -184,7 +186,7 @@ export function createHeroScene(canvas, { reduce = false } = {}) {
   const io = new IntersectionObserver(([en]) => {
     visible = en.isIntersecting
     cancelAnimationFrame(raf)
-    if (visible && !reduce) raf = requestAnimationFrame(loop)
+    if (visible && active && !reduce) raf = requestAnimationFrame(loop)
   })
   io.observe(canvas)
   const ro = new ResizeObserver(resize)
@@ -197,6 +199,12 @@ export function createHeroScene(canvas, { reduce = false } = {}) {
     setProgress(p) {
       target = p
       if (reduce) render(0)
+    },
+    setActive(on) {
+      if (on === active) return
+      active = on
+      cancelAnimationFrame(raf)
+      if (on) { if (visible && !reduce) raf = requestAnimationFrame(loop) } else if (!reduce) render(performance.now())
     },
     dispose() {
       lights.delete(light)

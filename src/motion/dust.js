@@ -8,7 +8,7 @@ export function startDust(canvas) {
   const html = document.documentElement
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
   const count = window.innerWidth < 700 ? 38 : 80
-  let w = 0, h = 0, raf = 0, timer = 0, dead = false
+  let w = 0, h = 0, raf = 0, timer = 0, dead = false, last = 0
 
   const spawn = (p, anywhere) => {
     p.x = Math.random() * w
@@ -32,19 +32,23 @@ export function startDust(canvas) {
     if (!parts.length) for (let i = 0; i < count; i++) parts.push(spawn({}, true))
   }
 
-  const frame = () => {
+  // drawn at ~30fps with the motion scaled by the time that passed: embers this slow look the same, at half the cost
+  const frame = (now) => {
     if (dead) return
     if (!html.classList.contains('hz-live')) {
       // horizon scrolled away: idle cheaply until it comes back
       timer = setTimeout(() => { raf = requestAnimationFrame(frame) }, 300)
       return
     }
+    if (now - last < 30) { raf = requestAnimationFrame(frame); return }
+    const k = Math.min(3, (now - last) / 16.7)
+    last = now
     ctx.clearRect(0, 0, w, h)
     ctx.globalCompositeOperation = 'lighter'
     for (const p of parts) {
-      p.age++
-      p.x += p.vx + Math.sin((p.age + p.seed) * 0.012) * 0.18 * dpr
-      p.y += p.vy
+      p.age += k
+      p.x += (p.vx + Math.sin((p.age + p.seed) * 0.012) * 0.18 * dpr) * k
+      p.y += p.vy * k
       const life = p.age / p.span
       if (life >= 1 || p.y < -10) { spawn(p, false); continue }
       const a = p.peak * Math.sin(Math.PI * life)
