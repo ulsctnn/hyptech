@@ -1,5 +1,6 @@
 // Turns the client build in dist/ into one static HTML file per page and language, plus 404.html and sitemap.xml.
 // Run after `vite build` and `vite build --ssr src/entry-server.jsx --outDir dist-ssr` (see the "build" script).
+import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -36,11 +37,20 @@ for (const [key, paths] of Object.entries(ROUTES)) {
 // Generic 404: Cloudflare serves it with a real 404 status for any unknown URL. main.jsx renders it client side.
 await out('404.html', page(buildHead('tr', null, copy.tr), render('/404'), '404'))
 
+// <lastmod>: the date of the latest commit, so it moves when the site does and not on every rebuild
+const lastmod = (() => {
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%cI'], { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+    if (iso) return iso.slice(0, 10)
+  } catch {}
+  return new Date().toISOString().slice(0, 10)
+})()
+
 const loc = (key, lang) => SITE + (ROUTES[key][lang] === '/' ? '/' : ROUTES[key][lang])
 const urls = Object.keys(ROUTES).flatMap((key) =>
   LANGS.map((lang) => {
     const alts = [...LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${loc(key, l)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${loc(key, 'tr')}"/>`]
-    return `  <url>\n    <loc>${loc(key, lang)}</loc>\n    ${alts.join('\n    ')}\n  </url>`
+    return `  <url>\n    <loc>${loc(key, lang)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    ${alts.join('\n    ')}\n  </url>`
   }),
 )
 await out(

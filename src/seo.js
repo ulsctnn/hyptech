@@ -23,6 +23,8 @@ export function buildHead(lang, key, t) {
   const canonical = url(ROUTES[key][lang])
   const kind = kindOf(key)
   const pageName = key === 'home' ? null : kind ? t.svc[kind].title : t.nav[key]
+  // inner pages lead with what the page is about, the brand follows; home leads with the brand
+  const title = key === 'home' ? `${NAME} | ${TAGLINE[lang]}` : `${t.meta.titles[key] ?? pageName} | ${NAME}`
   // breadcrumb trail for structured data: home, (services), this page
   const crumbs = key === 'home' ? [] : [
     { name: t.nav.home, url: url(ROUTES.home[lang]) },
@@ -32,7 +34,7 @@ export function buildHead(lang, key, t) {
   return {
     lang,
     key,
-    title: `${NAME} | ${pageName ?? TAGLINE[lang]}`,
+    title,
     description: t.meta[key],
     robots: null,
     canonical,
@@ -107,6 +109,8 @@ export function headHtml(h) {
     `<meta property="og:image:height" content="630">`,
     `<meta property="og:image:alt" content="${esc(h.ogAlt)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(h.title)}">`,
+    `<meta name="twitter:description" content="${esc(h.description)}">`,
     `<meta name="twitter:image" content="${h.ogImage}">`,
     `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
   ].filter(Boolean).join('\n')
@@ -137,6 +141,8 @@ export function applyHead(h) {
   set('meta[property="og:url"]', prop('og:url'), 'content', h.ogUrl)
   set('meta[property="og:locale"]', prop('og:locale'), 'content', h.ogLocale)
   set('meta[property="og:image"]', prop('og:image'), 'content', h.ogImage)
+  set('meta[name="twitter:title"]', mk('meta', { name: 'twitter:title' }), 'content', h.title)
+  set('meta[name="twitter:description"]', mk('meta', { name: 'twitter:description' }), 'content', h.description)
   set('meta[name="twitter:image"]', mk('meta', { name: 'twitter:image' }), 'content', h.ogImage)
   head.querySelector('meta[name="robots"]')?.remove()
   if (h.robots) set('meta[name="robots"]', mk('meta', { name: 'robots' }), 'content', h.robots)

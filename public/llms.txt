@@ -1,0 +1,33 @@
+# HypTech Studio
+
+> HypTech Studio is a digital product and technology studio in Konyaaltı, Antalya, Türkiye. It turns ideas, business needs and real-world problems into websites, mobile apps, custom software, AI tools, automation and managed social media. Turkish is the default language; every page also exists in English under /en.
+
+HypTech Studio works as a flexible technology partner from idea to launch. It is built around product thinking: each project starts from what the business needs, not from a template. AI is part of the engineering workflow, not the product sold by default.
+
+## Services
+
+- [Social Media Management](https://hyptech.studio/en/services/social-media): content planning, AI-assisted post production, scheduled publishing and performance reporting, run on automation.
+- [Web Design and Development](https://hyptech.studio/en/services/web): corporate websites, landing pages, e-commerce, portfolios, interactive and 3D web, web platforms.
+- [Mobile App Development](https://hyptech.studio/en/services/mobile): iOS and Android apps, consumer, booking, marketplace and internal company apps.
+- [Custom Software, AI and Automation](https://hyptech.studio/en/services/software): dashboards, CRM, order and inventory systems, AI assistants, RAG knowledge systems, AI agents, API and payment integrations.
+
+## Company
+
+- [Services overview](https://hyptech.studio/en/services)
+- [Work](https://hyptech.studio/en/work): live websites built for real businesses and an app in development.
+- [About](https://hyptech.studio/en/about): how the studio works and what it believes in.
+- [Contact](https://hyptech.studio/en/contact): WhatsApp, phone and email. There is no contact form.
+- [Privacy](https://hyptech.studio/en/privacy): how personal data is handled under KVKK and GDPR.
+
+## Turkish pages
+
+- [Ana sayfa](https://hyptech.studio/)
+- [Hizmetler](https://hyptech.studio/hizmetler)
+- [Çalışmalar](https://hyptech.studio/calismalar)
+- [Hakkımızda](https://hyptech.studio/hakkimizda)
+- [İletişim](https://hyptech.studio/iletisim)
+
+## Contact
+
+- Email: hello@hyptech.studio
+- Instagram: https://www.instagram.com/hyptechstudio/

@@ -2,15 +2,23 @@
 
 const en = {
   meta: {
+    // page titles, in front of the brand name (src/seo.js); service pages use their own title from svc
+    titles: {
+      services: 'Services: Web, Mobile, Software and Social Media',
+      work: 'Work: Live Websites and Apps for Real Businesses',
+      about: 'About: A Digital Product and Technology Studio',
+      contact: 'Contact: Start Your Project',
+      privacy: 'Privacy and Data Protection',
+    },
     privacy: 'How HypTech Studio handles personal data: what we collect, why, how long we keep it and how to exercise your rights.',
     home: 'HypTech Studio is a digital product studio that turns business needs and ideas into websites, apps, software systems and AI tools.',
     services: 'Web, mobile, software, AI, automation and social media management. HypTech Studio designs and builds digital products end to end, from idea to launch.',
-    work: 'Selected projects by HypTech Studio: live websites and apps built for real businesses.',
+    work: 'Selected projects by HypTech Studio: live websites for real businesses in insurance, construction, tattoo and visa services, and a mobile app in development.',
     about: 'HypTech Studio is a digital product studio. Learn how we work, what we believe in and how a project goes from idea to launch.',
     contact: 'Start a project with HypTech Studio. Message us on WhatsApp, call or email, and tell us what you want to build or fix.',
     svcSocial: 'Social media management run on automation: content planning, AI-assisted post production, scheduled publishing and performance reporting.',
-    svcWeb: 'Corporate websites, landing pages, e-commerce and web platforms. HypTech Studio designs and builds fast, responsive and scalable web experiences.',
-    svcMobile: 'iOS and Android apps: consumer, booking, marketplace and internal company apps, designed for real users and real business processes.',
+    svcWeb: 'Web design and development: corporate websites, landing pages, e-commerce and web platforms. HypTech Studio builds fast, responsive and scalable web experiences.',
+    svcMobile: 'Mobile app development for iOS and Android: consumer, booking, marketplace and internal company apps, designed for real users and real business processes.',
     svcSoftware: 'Custom software, AI and automation: dashboards, CRM, order and inventory systems, AI assistants, RAG and integrations, built around your business.',
   },
   notFound: { title: 'This page', titleGrad: 'does not exist.',
@@ -81,7 +89,7 @@ const en = {
       name: 'Social Media', title: 'Social Media Management',
       short: 'Planning, content and publishing, run on automation.',
       h1: ['You run the business,', 'your accounts stay active.'],
-      lede: 'We plan, produce and publish your social media with automated workflows and AI-assisted content. Staying consistent no longer depends on someone finding the time.',
+      lede: 'Social media management run on automated workflows and AI-assisted content: we plan, produce and publish, so staying consistent no longer depends on someone finding the time.',
       make: [
         ['Content planning and calendar', 'What goes out, where and when is settled in advance.'],
         ['Post and visual production', 'AI-assisted production, in your brand’s own voice.'],
@@ -101,7 +109,7 @@ const en = {
       name: 'Web', title: 'Web Design and Development',
       short: 'Fast, responsive, scalable web experiences.',
       h1: ['The first product', 'people meet.'],
-      lede: 'Your website is often the first product people meet. We build sites and platforms that load fast, look sharp and are made to convert.',
+      lede: 'Web design and development for a site that is often the first product people meet. We build sites and platforms that load fast, look sharp and are made to convert.',
       make: [
         ['Corporate websites', 'Sites that present your business clearly and credibly.'],
         ['Landing pages', 'Pages focused on one product, one campaign, one goal.'],
@@ -122,7 +130,7 @@ const en = {
       name: 'Mobile', title: 'Mobile App Development',
       short: 'iOS and Android apps for real users.',
       h1: ['Real apps', 'for real users.'],
-      lede: 'iOS and Android products, from consumer apps to internal tools your team uses every day, designed for real users and real business processes.',
+      lede: 'Mobile app development for iOS and Android, from consumer apps to internal tools your team uses every day, designed for real users and real business processes.',
       make: [
         ['Consumer apps', 'Apps for your customers, right in their pocket.'],
         ['Booking apps', 'Appointments and reservations from the phone, in a few taps.'],
@@ -143,7 +151,7 @@ const en = {
       name: 'Software', title: 'Custom Software, AI and Automation',
       short: 'Custom software, AI and automation, built around you.',
       h1: ['Software that', 'fits your business.'],
-      lede: 'When off-the-shelf tools force you to bend your process, we build the tool that fits it instead: panels, internal tools, AI assistants and automations that cut repetitive work.',
+      lede: 'Custom software for when off-the-shelf tools force you to bend your process: panels, internal tools, AI assistants and automations that cut repetitive work, built to fit.',
       make: [
         ['Dashboards and admin panels', 'See and run your business from one screen.'],
         ['CRM, order and inventory systems', 'Customers, orders and stock in one place.'],
@@ -175,15 +183,22 @@ const en = {
 
 const tr = {
   meta: {
+    titles: {
+      services: 'Hizmetler: Web, Mobil, Yazılım ve Sosyal Medya',
+      work: 'Çalışmalar: Gerçek İşletmeler İçin Web Siteleri ve Uygulamalar',
+      about: 'Hakkımızda: Dijital Ürün ve Teknoloji Stüdyosu',
+      contact: 'İletişim: Projenizi Başlatın',
+      privacy: 'Gizlilik ve Kişisel Verilerin Korunması',
+    },
     privacy: 'HypTech Studio kişisel verileri nasıl işler: hangi veriler, hangi amaçla, ne kadar süre saklanır ve haklarınızı nasıl kullanabilirsiniz.',
     home: 'HypTech Studio, iş ihtiyaçlarını ve fikirleri web sitesine, mobil uygulamaya, yazılıma ve yapay zeka araçlarına dönüştüren bir dijital ürün stüdyosudur.',
     services: 'Web, mobil, yazılım, yapay zeka, otomasyon ve sosyal medya yönetimi. HypTech Studio dijital ürünleri fikirden yayına kadar tasarlar ve geliştirir.',
-    work: 'HypTech Studio tarafından gerçek işletmeler için geliştirilen, yayındaki web siteleri ve uygulamalardan seçilmiş projeler.',
+    work: 'HypTech Studio tarafından sigorta, inşaat, dövme ve vize hizmetleri gibi alanlarda gerçek işletmeler için geliştirilen yayındaki web siteleri ve geliştirmedeki bir mobil uygulama.',
     about: 'HypTech Studio bir dijital ürün stüdyosudur. Nasıl çalıştığımızı, nelere inandığımızı ve bir projenin fikirden yayına nasıl ilerlediğini öğrenin.',
     contact: 'HypTech Studio ile projenizi başlatın. WhatsApp, telefon veya e-posta ile yazın, ne geliştirmek ya da çözmek istediğinizi anlatın.',
     svcSocial: 'Otomasyonla yürüyen sosyal medya yönetimi: içerik planı, yapay zeka destekli gönderi üretimi, zamanlanmış paylaşım ve performans raporlama.',
-    svcWeb: 'Kurumsal siteler, tanıtım sayfaları, e-ticaret ve web platformları. HypTech Studio hızlı, mobil uyumlu ve ölçeklenebilir web deneyimleri tasarlar ve geliştirir.',
-    svcMobile: 'iOS ve Android uygulamaları: tüketici, rezervasyon, pazaryeri ve şirket içi uygulamalar, gerçek kullanıcılar ve gerçek iş süreçleri için.',
+    svcWeb: 'Web tasarım ve geliştirme: kurumsal siteler, tanıtım sayfaları, e-ticaret ve web platformları. HypTech Studio hızlı, mobil uyumlu ve ölçeklenebilir web deneyimleri geliştirir.',
+    svcMobile: 'Mobil uygulama geliştirme, iOS ve Android: tüketici, rezervasyon, pazaryeri ve şirket içi uygulamalar, gerçek kullanıcılar ve gerçek iş süreçleri için.',
     svcSoftware: 'Özel yazılım, yapay zeka ve otomasyon: paneller, CRM, sipariş ve stok sistemleri, AI asistanlar, RAG ve entegrasyonlar, işinize göre geliştirilir.',
   },
   notFound: { title: 'Aradığınız sayfa', titleGrad: 'bulunamadı.',
@@ -254,7 +269,7 @@ const tr = {
       name: 'Sosyal Medya', title: 'Sosyal Medya Yönetimi',
       short: 'Otomasyonla yürüyen planlama, içerik ve paylaşım.',
       h1: ['Siz işinizdesiniz,', 'hesaplarınız aktif.'],
-      lede: 'Sosyal medyanızı otomatik iş akışları ve yapay zeka destekli içerikle planlıyor, üretiyor ve yayınlıyoruz. Düzenli paylaşım artık birinin vakit bulmasına bağlı kalmaz.',
+      lede: 'Sosyal medya yönetimini otomatik iş akışları ve yapay zeka destekli içerikle yürütüyoruz: planlıyor, üretiyor ve yayınlıyoruz. Düzenli paylaşım artık birinin vakit bulmasına bağlı kalmaz.',
       make: [
         ['İçerik planı ve takvim', 'Ne zaman, nerede, ne paylaşılacağı önceden belli olur.'],
         ['Gönderi ve görsel üretimi', 'Yapay zeka destekli üretim, markanızın kendi diliyle.'],
@@ -274,7 +289,7 @@ const tr = {
       name: 'Web', title: 'Web Tasarım ve Geliştirme',
       short: 'Hızlı, mobil uyumlu, ölçeklenebilir web deneyimleri.',
       h1: ['İnsanların tanıştığı', 'ilk ürün.'],
-      lede: 'Web siteniz çoğu zaman insanların tanıştığı ilk üründür. Hızlı açılan, şık görünen ve dönüşüm için tasarlanmış siteler ve platformlar yapıyoruz.',
+      lede: 'Web tasarım ve geliştirme: siteniz çoğu zaman insanların tanıştığı ilk üründür. Hızlı açılan, şık görünen ve dönüşüm için tasarlanmış siteler ve platformlar yapıyoruz.',
       make: [
         ['Kurumsal web siteleri', 'İşletmenizi net ve güven veren bir dille anlatan siteler.'],
         ['Tanıtım sayfaları', 'Tek bir ürüne, tek bir kampanyaya, tek bir hedefe odaklanan sayfalar.'],
@@ -295,7 +310,7 @@ const tr = {
       name: 'Mobil', title: 'Mobil Uygulama Geliştirme',
       short: 'Gerçek kullanıcılar için iOS ve Android uygulamaları.',
       h1: ['Gerçek kullanıcılar için', 'gerçek uygulamalar.'],
-      lede: 'Tüketici uygulamalarından ekibinizin her gün kullandığı iç araçlara kadar, gerçek kullanıcılar ve gerçek iş süreçleri için tasarlanmış iOS ve Android ürünleri.',
+      lede: 'Mobil uygulama geliştirme: tüketici uygulamalarından ekibinizin her gün kullandığı iç araçlara kadar, gerçek kullanıcılar ve gerçek iş süreçleri için tasarlanmış iOS ve Android ürünleri.',
       make: [
         ['Tüketici uygulamaları', 'Müşterileriniz için, cebinde duran uygulamalar.'],
         ['Rezervasyon uygulamaları', 'Randevu ve rezervasyon telefondan, birkaç dokunuşla.'],
@@ -316,7 +331,7 @@ const tr = {
       name: 'Yazılım', title: 'Özel Yazılım, Yapay Zeka ve Otomasyon',
       short: 'Özel yazılım, yapay zeka ve otomasyon, işinize göre.',
       h1: ['Yazılım', 'işinize uyar.'],
-      lede: 'Hazır araçlar işleyişinizi değiştirmenizi istiyorsa, işinize uyan aracı biz geliştiriyoruz: paneller, şirket içi araçlar, yapay zeka asistanları ve tekrarlayan işi azaltan otomasyonlar.',
+      lede: 'Özel yazılım, yapay zeka ve otomasyon: hazır araçlar işleyişinizi değiştirmenizi istiyorsa, işinize uyan aracı biz geliştiriyoruz. Paneller, şirket içi araçlar, yapay zeka asistanları ve tekrarlayan işi azaltan otomasyonlar.',
       make: [
         ['Kontrol ve yönetim panelleri', 'İşinizi tek ekrandan izleyin ve yönetin.'],
         ['CRM, sipariş ve stok sistemleri', 'Müşteri, sipariş ve stok bilgisi tek yerde.'],

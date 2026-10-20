@@ -83,6 +83,7 @@ export default function ServicePage({ kind }) {
     <main id="main" tabIndex={-1} className={`svc-page svc-${kind}`}>
       <DarkHero
         title={s.h1}
+        topic={s.title}
         lede={s.lede}
         crumbs={{ label: sp.crumbs, items: [[path('services'), sp.crumbs]], current: s.name }}
         aside={<HeroMock kind={kind} />}

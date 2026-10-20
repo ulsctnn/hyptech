@@ -6,7 +6,9 @@ import { Kinetic, sliceGradients } from './Header.jsx'
 // lede, an optional breadcrumb and an optional visual beside it. Without a visual, a distant planet hangs
 // in the upper corner: the same world as the home horizon, seen from further away. The letters focus in
 // once, as the page arrives (after the intro when it plays); nothing here is tied to the scroll.
-export function DarkHero({ title, lede, crumbs, aside, children, className = '' }) {
+// `topic`: what the page is about in plain words (a service name); read as the start of the heading by
+// screen readers and crawlers, without adding a label above the headline.
+export function DarkHero({ title, topic, lede, crumbs, aside, children, className = '' }) {
   const ref = useRef(null)
   const [l1, l2] = title
 
@@ -36,8 +38,9 @@ export function DarkHero({ title, lede, crumbs, aside, children, className = '' 
               </ol>
             </nav>
           )}
-          <h1 aria-label={`${l1} ${l2}`} data-glow>
-            <span className="kt" aria-hidden="true"><Kinetic text={l1} /></span>
+          <h1 aria-label={`${topic ? `${topic}: ` : ''}${l1} ${l2}`} data-glow>
+            {topic && <span className="vh">{topic}: </span>}
+            <span className="kt"aria-hidden="true"><Kinetic text={l1} /></span>
             <span className="kt kt-g" aria-hidden="true"><Kinetic text={l2} from={l1.length} /></span>
           </h1>
           {lede && <p className="dh-lede dh-fade" style={{ '--d': '.45s' }}>{lede}</p>}

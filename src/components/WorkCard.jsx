@@ -4,7 +4,8 @@ const OutArrow = () => (
 
 // One project: the real screenshot in a quiet browser frame, its name and status, the live address.
 // Live sites open in a new tab (and count as portfolio_outbound clicks, see analytics.js).
-export function WorkCard({ item, meta, w, eager = false, sizes = '(max-width:700px) 100vw, 40vw' }) {
+// `Heading` follows the page: h2 under the page title, h3 under a section heading.
+export function WorkCard({ item, meta, w, eager = false, sizes = '(max-width:700px) 100vw, 40vw', Heading = 'h3' }) {
   const body = (
     <>
       <div className="wk-shot">
@@ -21,7 +22,7 @@ export function WorkCard({ item, meta, w, eager = false, sizes = '(max-width:700
         </div>
       </div>
       <div className="wk-meta">
-        <h3>{item.title}</h3>
+        <Heading>{item.title}</Heading>
         <span className={`wk-badge ${item.status}`}>{item.status === 'live' ? w.live : w.dev}</span>
       </div>
       <p>{item.text}</p>

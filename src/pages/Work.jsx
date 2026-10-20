@@ -32,7 +32,7 @@ export default function Work() {
           <div className="wk-grid" key={filter}>
             {shown.map(({ item, meta }, i) => (
               <div className="wk-cell" style={{ '--n': i }} key={item.title}>
-                <WorkCard item={item} meta={meta} w={w} eager={i < 2} sizes="(max-width:760px) 100vw, 50vw" />
+                <WorkCard item={item} meta={meta} w={w} eager={i < 2} Heading="h2" sizes="(max-width:760px) 100vw, 50vw" />
               </div>
             ))}
           </div>
